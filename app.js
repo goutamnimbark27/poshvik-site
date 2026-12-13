@@ -142,7 +142,7 @@ function renderHero(idx) {
 function renderFlavours() {
   $('#flavourGrid').innerHTML = FLAVOURS.map(
     (f) => `
-      <div class="flavour-card" onclick="${f.target ? `openQuickView('${f.target}')` : `showToast('${f.title} launching in Phase 2/3!')`}">
+      <div class="flavour-card" onclick="${f.target ? `openQuickView('${f.target}', this)` : `showToast('${f.title} launching in Phase 2/3!')`}">
         <div class="flavour-top" style="background:${f.color};">
           <img src="${f.img}" alt="${f.title}" loading="lazy" />
         </div>
@@ -164,7 +164,7 @@ function renderBestsellers() {
       const pk = p.packs[idx];
       return `
         <article class="bs-card ${p.featured ? 'featured' : ''}">
-          <div class="bs-media" onclick="openQuickView('${p.id}')">
+          <div class="bs-media" onclick="openQuickView('${p.id}', this.closest('.bs-card'))">
             <img src="${p.image}" alt="${p.name}" loading="lazy" />
           </div>
           <div class="bs-title" onclick="openQuickView('${p.id}')">${p.name}</div>
@@ -274,7 +274,12 @@ function renderCart() {
     : `<div style="text-align:center;padding:48px 16px;color:var(--muted);">Your cart is empty.</div>`;
 }
 
-window.openQuickView = function (id) {
+window.openQuickView = function (id, el) {
+  if (el) {
+    el.classList.remove('click-effect');
+    void el.offsetWidth;
+    el.classList.add('click-effect');
+  }
   const p = PRODUCTS.find((x) => x.id === id);
   if (!p) return;
   const idx = state.selectedPack[p.id] ?? 0;
@@ -284,7 +289,7 @@ window.openQuickView = function (id) {
       <span class="mono" style="font-size:0.74rem;color:var(--orange);font-weight:700;">POSHVIK • ₹600/KG</span>
       <button class="close-btn" onclick="closeModals()">✕</button>
     </div>
-    <img src="${p.image}" alt="${p.name}" style="width:100%;height:210px;object-fit:cover;border-radius:14px;border:2px solid var(--ink);margin-bottom:12px;" />
+    <img src="${p.image}" alt="${p.name}" style="width:100%;height:260px;object-fit:contain;background:#ede6da;border-radius:14px;border:2px solid var(--ink);margin-bottom:12px;" />
     <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">${p.name}</h2>
     <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">${p.desc}</p>
     <div style="display:flex;justify-content:space-between;align-items:center;">

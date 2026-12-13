@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Lilita+One&family=Noto+Sans+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-11" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-12" />
 </head>
 <body>
   <!-- 1. Top Black Marquee -->
@@ -68,15 +68,15 @@
           <div class="hero-stage">
             <div class="sunburst-circle"></div>
             <div class="stage-trio">
-              <div class="stage-card" onclick="openQuickView('coriander')">
+              <div class="stage-card" onclick="openQuickView('coriander', this)">
                 <img src="./assets/spice-coriander.jpg?v=2" alt="Coriander" />
                 <div class="stage-card-cap">Coriander</div>
               </div>
-              <div class="stage-card" onclick="openQuickView('turmeric')">
+              <div class="stage-card" onclick="openQuickView('turmeric', this)">
                 <img src="./assets/spice-turmeric.jpg?v=2" alt="Turmeric" />
                 <div class="stage-card-cap">Turmeric</div>
               </div>
-              <div class="stage-card" onclick="openQuickView('red-chilli')">
+              <div class="stage-card" onclick="openQuickView('red-chilli', this)">
                 <img src="./assets/spice-chilli.jpg?v=2" alt="Red Chilli" />
                 <div class="stage-card-cap">Red Chilli</div>
               </div>
@@ -290,6 +290,6 @@
   <div class="modal" id="qvModal"><div id="qvBody"></div></div>
   <div class="toast" id="toast"></div>
 
-  <script src="./app.js?v=20261213-11"></script>
+  <script src="./app.js?v=20261213-12"></script>
 </body>
 </html>
