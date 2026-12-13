@@ -35,6 +35,7 @@ const PRODUCTS = [
   {
     id: 'red-chilli',
     name: 'Red Chilli Powder',
+    bg: '#ff7a2f',
     meta: 'GUNTUR & BYADGI • ★ 4.9 (1,248)',
     image: './assets/spice-chilli.jpg?v=2',
     packs: [
@@ -46,22 +47,9 @@ const PRODUCTS = [
     desc: 'Stemless whole red chillies cool-ground below 35°C. Vibrant natural crimson colour with zero Sudan dye.'
   },
   {
-    id: 'starter-trio',
-    name: 'Essential Kitchen Trio',
-    featured: true,
-    meta: 'CHILLI + HALDI + DHANIYA • ★ 5.0 (2,140)',
-    image: './assets/spice-turmeric.jpg?v=2',
-    packs: [
-      { label: '3×100g', price: 180 },
-      { label: '3×200g', price: 360 },
-      { label: '3×500g', price: 900 },
-      { label: '3×1kg', price: 1800 }
-    ],
-    desc: 'All three Poshvik launch spices together in resealable zip-lock pouches at flat ₹600/kg.'
-  },
-  {
     id: 'turmeric',
     name: 'Salem Turmeric Powder',
+    bg: '#8c52ff',
     meta: '3.5%+ CURCUMIN • ★ 4.9 (1,580)',
     image: './assets/spice-turmeric.jpg?v=2',
     packs: [
@@ -73,8 +61,23 @@ const PRODUCTS = [
     desc: 'Single-origin Salem heirloom haldi fingers—deep golden colour and zero starch fillers.'
   },
   {
+    id: 'starter-trio',
+    name: 'Essential Kitchen Trio',
+    bg: '#48b8f0',
+    meta: 'CHILLI + HALDI + DHANIYA • ★ 5.0 (2,140)',
+    image: './assets/spice-turmeric.jpg?v=2',
+    packs: [
+      { label: '3×100g', price: 180 },
+      { label: '3×200g', price: 360 },
+      { label: '3×500g', price: 900 },
+      { label: '3×1kg', price: 1800 }
+    ],
+    desc: 'All three Poshvik launch spices together in resealable zip-lock pouches at flat ₹600/kg.'
+  },
+  {
     id: 'coriander',
     name: 'Roasted Coriander',
+    bg: '#f26b8a',
     meta: 'KOTA DHANIYA • ★ 4.8 (942)',
     image: './assets/spice-coriander.jpg?v=2',
     packs: [
@@ -84,6 +87,19 @@ const PRODUCTS = [
       { label: '1 kg', price: 600 }
     ],
     desc: 'Parrot-green coriander seeds lightly roasted and stone-milled for sweet, citrusy Indian gravies.'
+  },
+  {
+    id: 'chilli-1kg',
+    name: 'Family Pack Red Chilli',
+    bg: '#58c9b9',
+    meta: '1 KG VALUE PACK • ★ 4.9 (640)',
+    image: './assets/spice-chilli.jpg?v=2',
+    packs: [
+      { label: '500g', price: 300 },
+      { label: '1 kg', price: 600 },
+      { label: '2 kg', price: 1200 }
+    ],
+    desc: 'Stock-up family pack of pure Guntur & Byadgi Lal Mirch at flat ₹600/kg.'
   }
 ];
 
@@ -111,10 +127,11 @@ const LESSONS = [
 
 const state = {
   slide: 0,
+  bsCenter: 2,
   lesson: 0,
   openAcc: 1,
   search: '',
-  selectedPack: { 'red-chilli': 3, 'starter-trio': 2, turmeric: 3, coriander: 3 },
+  selectedPack: { 'red-chilli': 3, 'starter-trio': 2, turmeric: 3, coriander: 3, 'chilli-1kg': 1 },
   cart: JSON.parse(localStorage.getItem('poshvik_zoff_v2_cart') || '[]')
 };
 
@@ -155,29 +172,53 @@ function renderFlavours() {
   ).join('');
 }
 
+window.moveBestsellers = function (delta) {
+  state.bsCenter = (state.bsCenter + delta + PRODUCTS.length) % PRODUCTS.length;
+  renderBestsellers();
+};
+
 function renderBestsellers() {
   const q = state.search.trim().toLowerCase();
-  const list = PRODUCTS.filter((p) => !q || p.name.toLowerCase().includes(q));
-  $('#bestsellerGrid').innerHTML = list
-    .map((p) => {
-      const idx = state.selectedPack[p.id] ?? 0;
-      const pk = p.packs[idx];
-      return `
-        <article class="bs-card ${p.featured ? 'featured' : ''}">
-          <div class="bs-media" onclick="openQuickView('${p.id}', this.closest('.bs-card'))">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          </div>
-          <div class="bs-title" onclick="openQuickView('${p.id}')">${p.name}</div>
-          <div class="bs-meta">${p.meta}</div>
-          <div class="pack-pills">
-            ${p.packs.map((x, i) => `<button class="pack-pill ${i === idx ? 'active' : ''}" onclick="selectPack('${p.id}', ${i})">${x.label}</button>`).join('')}
-          </div>
-          <div class="bs-price">₹${pk.price} <span class="mono" style="font-size:0.72rem;color:var(--muted);font-weight:500;">(₹600/kg)</span></div>
-          <button class="btn-orange-3d" style="width:100%;" onclick="addToCart('${p.id}')">Add +</button>
-        </article>
-      `;
-    })
-    .join('');
+  const n = PRODUCTS.length;
+  const order = q
+    ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(q))
+    : [-2, -1, 0, 1, 2].map((offset) => ({
+        offset,
+        product: PRODUCTS[(state.bsCenter + offset + n) % n]
+      }));
+
+  if (q) {
+    $('#bestsellerGrid').innerHTML = order
+      .map((p) => renderBsCard(p, 0))
+      .join('');
+  } else {
+    $('#bestsellerGrid').innerHTML = order
+      .map(({ offset, product }) => renderBsCard(product, offset))
+      .join('');
+  }
+  const counterEl = $('#bsCounter');
+  if (counterEl) counterEl.textContent = `0${state.bsCenter + 1} / 0${n}`;
+}
+
+function renderBsCard(p, offset) {
+  const idx = state.selectedPack[p.id] ?? 0;
+  const pk = p.packs[idx];
+  const posClass = offset === 0 ? 'pos-center' : Math.abs(offset) === 1 ? 'pos-near' : 'pos-outer';
+  return `
+    <article class="bs-card ${posClass}">
+      <div class="bs-media" style="background:${p.bg};" onclick="openQuickView('${p.id}', this.closest('.bs-card'))">
+        <div class="bs-sun"></div>
+        <img src="${p.image}" alt="${p.name}" loading="lazy" />
+      </div>
+      <div class="bs-title" onclick="openQuickView('${p.id}', this.closest('.bs-card'))">${p.name}</div>
+      <div class="bs-meta">${p.meta}</div>
+      <div class="pack-pills">
+        ${p.packs.map((x, i) => `<button class="pack-pill ${i === idx ? 'active' : ''}" onclick="event.stopPropagation(); selectPack('${p.id}', ${i})">${x.label}</button>`).join('')}
+      </div>
+      <div class="bs-price">₹${pk.price}</div>
+      <button class="btn-orange-3d" style="width:100%;" onclick="event.stopPropagation(); addToCart('${p.id}')">Add +</button>
+    </article>
+  `;
 }
 
 function renderAccordion() {

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Lilita+One&family=Noto+Sans+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-12" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-13" />
 </head>
 <body>
   <!-- 1. Top Black Marquee -->
@@ -117,11 +117,21 @@
       <div class="flavour-grid" id="flavourGrid"></div>
     </section>
 
-    <!-- 5. Bestsellers -->
+    <!-- 5. Bestsellers (ZOFF Stepped Carousel) -->
     <section class="section container" id="bestsellers">
       <h2 class="zoff-h zoff-h-orange sec-heading">Bestsellers.</h2>
       <p class="sec-sub">Tried once, reordered forever. Flat ₹600/kg across all launch spices.</p>
-      <div class="bestseller-grid" id="bestsellerGrid"></div>
+      <div class="bs-carousel-wrap">
+        <div class="bestseller-grid" id="bestsellerGrid"></div>
+        <div class="bs-nav-row">
+          <div class="bs-pager">
+            <button class="circle-arrow" onclick="moveBestsellers(-1)" aria-label="Previous bestseller">&larr;</button>
+            <span class="mono" id="bsCounter" style="font-size:0.84rem;font-weight:700;">03 / 05</span>
+            <button class="circle-arrow" onclick="moveBestsellers(1)" aria-label="Next bestseller">&rarr;</button>
+          </div>
+          <a href="#bestsellers" class="btn-orange-3d" onclick="openQuickView('starter-trio');return false;">Shop all &rarr;</a>
+        </div>
+      </div>
     </section>
 
     <!-- 6. Deal of the Day -->
@@ -290,6 +300,6 @@
   <div class="modal" id="qvModal"><div id="qvBody"></div></div>
   <div class="toast" id="toast"></div>
 
-  <script src="./app.js?v=20261213-12"></script>
+  <script src="./app.js?v=20261213-13"></script>
 </body>
 </html>
