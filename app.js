@@ -87,19 +87,6 @@ const PRODUCTS = [
       { label: '1 kg', price: 600 }
     ],
     desc: 'Parrot-green coriander seeds lightly roasted and stone-milled for sweet, citrusy Indian gravies.'
-  },
-  {
-    id: 'chilli-1kg',
-    name: 'Family Pack Red Chilli',
-    bg: '#58c9b9',
-    meta: '1 KG VALUE PACK • ★ 4.9 (640)',
-    image: './assets/spice-chilli.jpg?v=2',
-    packs: [
-      { label: '500g', price: 300 },
-      { label: '1 kg', price: 600 },
-      { label: '2 kg', price: 1200 }
-    ],
-    desc: 'Stock-up family pack of pure Guntur & Byadgi Lal Mirch at flat ₹600/kg.'
   }
 ];
 
@@ -131,7 +118,7 @@ const state = {
   lesson: 0,
   openAcc: 1,
   search: '',
-  selectedPack: { 'red-chilli': 3, 'starter-trio': 2, turmeric: 3, coriander: 3, 'chilli-1kg': 1 },
+  selectedPack: { 'red-chilli': 3, 'starter-trio': 2, turmeric: 3, coriander: 3 },
   cart: JSON.parse(localStorage.getItem('poshvik_zoff_v2_cart') || '[]')
 };
 
@@ -181,21 +168,16 @@ function renderBestsellers() {
   const q = state.search.trim().toLowerCase();
   const n = PRODUCTS.length;
   const order = q
-    ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(q))
-    : [-2, -1, 0, 1, 2].map((offset) => ({
+    ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(q)).map((p) => ({ offset: 0, product: p }))
+    : [-1, 0, 1, 2].map((offset) => ({
         offset,
         product: PRODUCTS[(state.bsCenter + offset + n) % n]
       }));
 
-  if (q) {
-    $('#bestsellerGrid').innerHTML = order
-      .map((p) => renderBsCard(p, 0))
-      .join('');
-  } else {
-    $('#bestsellerGrid').innerHTML = order
-      .map(({ offset, product }) => renderBsCard(product, offset))
-      .join('');
-  }
+  $('#bestsellerGrid').innerHTML = order
+    .map(({ offset, product }) => renderBsCard(product, offset))
+    .join('');
+
   const counterEl = $('#bsCounter');
   if (counterEl) counterEl.textContent = `0${state.bsCenter + 1} / 0${n}`;
 }

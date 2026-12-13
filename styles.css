@@ -802,17 +802,61 @@ footer {
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0d0d0d; color: var(--yellow); border: 2px solid var(--yellow); padding: 10px 22px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: all 0.25s; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* Full Multi-Device Responsiveness: TV / 4K, Desktop, Laptop, Tablet & Mobile */
+@media (min-width: 1600px) {
+  html { font-size: 17px; }
+  .container { max-width: 1440px; }
+  .bs-card.pos-center { flex: 0 0 320px; }
+  .bs-card.pos-near { flex: 0 0 275px; }
+  .bs-card.pos-outer { flex: 0 0 245px; }
+}
+
+@media (min-width: 2200px) {
+  html { font-size: 19px; }
+  .container { max-width: 1720px; }
+}
+
 @media (max-width: 1024px) {
   .flavour-grid { grid-template-columns: repeat(3, 1fr); }
-  .bestseller-grid, .reviews-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
-  .dish-grid { grid-template-columns: repeat(2, 1fr); }
+  .reviews-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .dish-grid { grid-template-columns: repeat(3, 1fr); }
+  .bestseller-grid {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 18px 20px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bs-card, .bs-card.pos-outer, .bs-card.pos-near, .bs-card.pos-center {
+    transform: scale(1);
+    flex: 0 0 265px;
+    opacity: 1;
+    scroll-snap-align: center;
+  }
 }
 
 @media (max-width: 820px) {
   .hero-grid, .deal-banner, .inside-grid, .veda-grid, .academy-banner { grid-template-columns: 1fr; }
   .nav-links, .nav-search-wrap { display: none; }
+  .flavour-grid { grid-template-columns: repeat(2, 1fr); }
+  .dish-grid { grid-template-columns: repeat(2, 1fr); }
+  .deal-banner { padding: 28px 22px; }
+  .academy-banner { padding: 28px 22px; }
 }
 
 @media (max-width: 540px) {
-  .flavour-grid, .bestseller-grid, .dish-grid, .veda-cards, .reviews-grid, .footer-grid { grid-template-columns: 1fr; }
+  .container { padding: 0 16px; }
+  .hero-carousel { padding: 34px 0 48px; }
+  .hero-stage { min-height: 270px; }
+  .sunburst-circle { width: 250px; }
+  .stage-card { width: 96px; height: 142px; }
+  .stage-card:nth-child(2) { width: 118px; height: 168px; }
+  .stage-card img { height: 104px; padding: 4px; }
+  .stage-card:nth-child(2) img { height: 130px; }
+  .stage-card-cap { font-size: 0.62rem; padding: 5px 4px; }
+  .flavour-grid { grid-template-columns: 1fr; }
+  .flavour-top { height: 230px; }
+  .dish-grid, .veda-cards, .reviews-grid, .footer-grid { grid-template-columns: 1fr; }
+  .deal-sticker { width: 54px; height: 54px; font-size: 0.7rem; top: 14px; right: 14px; }
+  .float-pill { bottom: 14px; right: 14px; padding: 9px 14px; font-size: 0.78rem; }
 }
