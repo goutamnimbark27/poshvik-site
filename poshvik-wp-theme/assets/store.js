@@ -52,7 +52,8 @@ const state = {
   openAcc: 1,
   search: '',
   user: WP.user,
-  authTab: 'login',
+  otpStep: 'phone',
+  otpPhone: '',
   selectedPack: { 'red-chilli': 3, 'starter-trio': 2, turmeric: 3, coriander: 3 },
   cart: JSON.parse(localStorage.getItem('poshvik_wp_cart') || '[]')
 };
@@ -93,84 +94,121 @@ function renderAuthBtn() {
 
 window.openAuthModal = function () {
   closeModals();
+  state.otpStep = 'phone';
   renderAuthBody();
   $('#backdrop').classList.add('open');
   $('#authModal').classList.add('open');
 };
 
 function renderAuthBody() {
+  const modal = $('#authModal');
   if (state.user) {
+    modal.classList.remove('otp-modal');
     $('#authBody').innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <strong>My Account</strong>
         <button class="close-btn" onclick="closeModals()">✕</button>
       </div>
       <p style="margin-bottom:6px;">Signed in as <strong>${state.user.name}</strong></p>
-      <p class="mono" style="font-size:0.8rem;color:var(--muted);margin-bottom:18px;">${state.user.email}</p>
+      <p class="mono" style="font-size:0.8rem;color:var(--muted);margin-bottom:18px;">${state.user.phone ? '+91 ' + state.user.phone : state.user.email}</p>
       <button class="btn-orange-3d" style="width:100%;" onclick="logoutUser()">Logout</button>
     `;
     return;
   }
 
-  const isLogin = state.authTab === 'login';
+  modal.classList.add('otp-modal');
+  const rightHtml =
+    state.otpStep === 'phone'
+      ? `
+        <form id="otpSendForm">
+          <div class="phone-input-group">
+            <div class="phone-prefix">+91</div>
+            <input id="otpPhoneInput" type="tel" maxlength="10" class="phone-field" placeholder="Enter Mobile Number" value="${state.otpPhone}" required />
+          </div>
+          <button type="submit" id="otpSubmitBtn" class="otp-submit-btn ${state.otpPhone.length === 10 ? 'ready' : ''}">Submit</button>
+          <label class="otp-consent">
+            <input type="checkbox" checked required style="margin-top:3px;accent-color:#121212;" />
+            <span>I agree to Poshvik Foods using my data for login &amp; offers.</span>
+          </label>
+        </form>
+        <div id="googleBtnWrap" style="margin-top:16px;text-align:center;"></div>
+      `
+      : `
+        <div style="font-size:0.88rem;color:#444;margin-bottom:12px;">Enter 6-digit OTP sent to <strong>+91 ${state.otpPhone}</strong></div>
+        <form id="otpVerifyForm">
+          <input id="otpCodeInput" type="text" maxlength="6" class="phone-field" style="width:100%;margin-bottom:12px;text-align:center;letter-spacing:6px;font-weight:700;" placeholder="••••••" required />
+          <button type="submit" class="otp-submit-btn ready">Verify &amp; Login</button>
+        </form>
+        <button type="button" onclick="state.otpStep='phone';renderAuthBody();" style="background:none;border:none;color:#0f3828;font-size:0.8rem;font-weight:700;margin-top:12px;cursor:pointer;text-decoration:underline;">Change Mobile Number</button>
+      `;
+
   $('#authBody').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <strong>${isLogin ? 'Customer Login' : 'Create Account'}</strong>
-      <button class="close-btn" onclick="closeModals()">✕</button>
+    <div class="otp-split">
+      <div class="otp-left">
+        <img src="${ASSET}/poshvik-logo.jpg" alt="POSHविक" style="height:64px;width:auto;border-radius:10px;margin-bottom:14px;" />
+        <div style="font-size:0.86rem;font-weight:600;opacity:0.95;">• स्वाद भी, पोषण भी •</div>
+      </div>
+      <div class="otp-right">
+        <button class="close-btn" onclick="closeModals()" style="position:absolute;top:12px;right:12px;">✕</button>
+        ${rightHtml}
+        <div style="text-align:center;margin-top:20px;font-size:0.72rem;color:#888;">Secured by <strong style="color:#121212;">POSHविक OTP</strong></div>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:14px;">
-      <button class="pack-pill ${isLogin ? 'active' : ''}" style="padding:8px;" onclick="switchAuthTab('login')">Login</button>
-      <button class="pack-pill ${!isLogin ? 'active' : ''}" style="padding:8px;" onclick="switchAuthTab('register')">Sign Up</button>
-    </div>
-    <form id="authForm">
-      ${!isLogin ? '<input id="authName" class="offer-input" placeholder="Full Name" required style="margin:0 0 10px;" />' : ''}
-      <input id="authEmail" type="email" class="offer-input" placeholder="Email address" required style="margin:0 0 10px;" />
-      <input id="authPass" type="password" class="offer-input" placeholder="Password (min 6 chars)" required style="margin:0 0 12px;" />
-      <button type="submit" class="btn-orange-3d" style="width:100%;">${isLogin ? 'Login' : 'Create Account'}</button>
-    </form>
-    <div id="googleBtnWrap" style="margin-top:14px;text-align:center;"></div>
   `;
 
-  $('#authForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-      const email = $('#authEmail').value.trim();
-      const password = $('#authPass').value;
-      const res = isLogin
-        ? await wpApi('/auth/login', { email, password })
-        : await wpApi('/auth/register', { name: $('#authName').value.trim(), email, password });
-      state.user = res.user;
-      renderAuthBtn();
-      closeModals();
-      showToast(`Welcome, ${state.user.name}!`);
-    } catch (err) {
-      showToast(err.message);
-    }
-  });
-
-  if (WP.googleClientId && window.google?.accounts?.id) {
-    window.google.accounts.id.initialize({
-      client_id: WP.googleClientId,
-      callback: async (resp) => {
-        try {
-          const data = await wpApi('/auth/google', { credential: resp.credential });
-          state.user = data.user;
-          renderAuthBtn();
-          closeModals();
-          showToast(`Signed in with Google as ${state.user.name}`);
-        } catch (err) {
-          showToast(err.message);
-        }
+  if (state.otpStep === 'phone') {
+    const inp = $('#otpPhoneInput');
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/\D/g, '').slice(0, 10);
+      state.otpPhone = inp.value;
+      $('#otpSubmitBtn').classList.toggle('ready', inp.value.length === 10);
+    });
+    $('#otpSendForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (state.otpPhone.length !== 10) return showToast('Enter a valid 10-digit mobile number.');
+      try {
+        const res = await wpApi('/auth/otp-send', { phone: state.otpPhone });
+        state.otpStep = 'verify';
+        renderAuthBody();
+        if (res.demo_otp) showToast(`Test OTP: ${res.demo_otp} (Add Fast2SMS/MSG91 key in WP Admin for live SMS)`);
+        else showToast(`OTP sent to +91 ${state.otpPhone}`);
+      } catch (err) {
+        showToast(err.message);
       }
     });
-    window.google.accounts.id.renderButton($('#googleBtnWrap'), { theme: 'outline', size: 'large', width: 320 });
+
+    if (WP.googleClientId && window.google?.accounts?.id) {
+      window.google.accounts.id.initialize({
+        client_id: WP.googleClientId,
+        callback: async (resp) => {
+          try {
+            const data = await wpApi('/auth/google', { credential: resp.credential });
+            state.user = data.user;
+            renderAuthBtn();
+            closeModals();
+            showToast(`Signed in with Google as ${state.user.name}`);
+          } catch (err) {
+            showToast(err.message);
+          }
+        }
+      });
+      window.google.accounts.id.renderButton($('#googleBtnWrap'), { theme: 'outline', size: 'large', width: 290 });
+    }
+  } else {
+    $('#otpVerifyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await wpApi('/auth/otp-verify', { phone: state.otpPhone, otp: $('#otpCodeInput').value.trim() });
+        state.user = res.user;
+        renderAuthBtn();
+        closeModals();
+        showToast(`Welcome! Logged in with +91 ${state.otpPhone}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
   }
 }
-
-window.switchAuthTab = function (t) {
-  state.authTab = t;
-  renderAuthBody();
-};
 
 window.logoutUser = async function () {
   await wpApi('/auth/logout', {});

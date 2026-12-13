@@ -15,12 +15,14 @@ function poshvik_create_tables() {
     user_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
     customer_name VARCHAR(150) NOT NULL DEFAULT '',
     customer_email VARCHAR(190) NOT NULL DEFAULT '',
+    customer_phone VARCHAR(30) NOT NULL DEFAULT '',
     event_type VARCHAR(40) NOT NULL DEFAULT 'login',
-    auth_provider VARCHAR(30) NOT NULL DEFAULT 'email',
+    auth_provider VARCHAR(30) NOT NULL DEFAULT 'mobile_otp',
     ip_address VARCHAR(64) NOT NULL DEFAULT '',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     KEY idx_email (customer_email),
+    KEY idx_phone (customer_phone),
     KEY idx_event (event_type)
   ) $charset;";
   dbDelta($sql_logs);
@@ -48,16 +50,16 @@ function poshvik_create_tables() {
 }
 add_action('after_switch_theme', 'poshvik_create_tables');
 add_action('init', function () {
-  if (!get_option('poshvik_tables_v1')) {
+  if (get_option('poshvik_tables_v2') !== '1') {
     poshvik_create_tables();
-    update_option('poshvik_tables_v1', '1');
+    update_option('poshvik_tables_v2', '1');
   }
 });
 
 /**
  * Helper to log customer registration / login events
  */
-function poshvik_log_activity($user_id, $name, $email, $event_type, $provider = 'email') {
+function poshvik_log_activity($user_id, $name, $email, $event_type, $provider = 'mobile_otp', $phone = '') {
   global $wpdb;
   $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field($_SERVER['REMOTE_ADDR']) : '';
   $wpdb->insert(
@@ -66,20 +68,50 @@ function poshvik_log_activity($user_id, $name, $email, $event_type, $provider = 
       'user_id'        => (int) $user_id,
       'customer_name'  => sanitize_text_field($name),
       'customer_email' => sanitize_email($email),
+      'customer_phone' => sanitize_text_field($phone),
       'event_type'     => sanitize_text_field($event_type),
       'auth_provider'  => sanitize_text_field($provider),
       'ip_address'     => $ip,
       'created_at'     => current_time('mysql'),
     ],
-    ['%d', '%s', '%s', '%s', '%s', '%s', '%s']
+    ['%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s']
   );
+}
+
+/**
+ * Send OTP via Fast2SMS or MSG91 if configured in WP Admin -> Settings
+ */
+function poshvik_send_sms_otp($phone10, $otp) {
+  $fast2sms_key = get_option('poshvik_fast2sms_key', '');
+  if (!empty($fast2sms_key)) {
+    $resp = wp_remote_post('https://www.fast2sms.com/dev/bulkV2', [
+      'headers' => ['authorization' => $fast2sms_key, 'Content-Type' => 'application/json'],
+      'body'    => wp_json_encode([
+        'variables_values' => (string) $otp,
+        'route'            => 'otp',
+        'numbers'          => $phone10,
+      ]),
+      'timeout' => 12,
+    ]);
+    return !is_wp_error($resp) && wp_remote_retrieve_response_code($resp) === 200;
+  }
+
+  $msg91_key = get_option('poshvik_msg91_key', '');
+  $msg91_tpl = get_option('poshvik_msg91_template', '');
+  if (!empty($msg91_key) && !empty($msg91_tpl)) {
+    $url = 'https://control.msg91.com/api/v5/otp?template_id=' . rawurlencode($msg91_tpl) . '&mobile=91' . rawurlencode($phone10) . '&otp=' . rawurlencode($otp);
+    $resp = wp_remote_post($url, ['headers' => ['authkey' => $msg91_key], 'timeout' => 12]);
+    return !is_wp_error($resp) && wp_remote_retrieve_response_code($resp) === 200;
+  }
+
+  return false;
 }
 
 /**
  * Enqueue Theme Styles, Scripts & Google Identity Services
  */
 add_action('wp_enqueue_scripts', function () {
-  $ver = '1.0.1';
+  $ver = '1.0.2';
   wp_enqueue_style('poshvik-fonts', 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Lilita+One&family=Noto+Sans+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap', [], null);
   wp_enqueue_style('poshvik-store', get_template_directory_uri() . '/assets/store.css', [], $ver);
 
@@ -100,14 +132,79 @@ add_action('wp_enqueue_scripts', function () {
       'id'    => $user->ID,
       'name'  => $user->display_name,
       'email' => $user->user_email,
+      'phone' => get_user_meta($user->ID, 'poshvik_phone', true),
     ] : null,
   ]);
 });
 
 /**
- * Register REST API Endpoints: Auth (Email + Google) & Orders
+ * Register REST API Endpoints: Mobile OTP + Google Auth + Orders
  */
 add_action('rest_api_init', function () {
+  register_rest_route('poshvik/v1', '/auth/otp-send', [
+    'methods'             => 'POST',
+    'permission_callback' => '__return_true',
+    'callback'            => function (WP_REST_Request $req) {
+      $phone = preg_replace('/\D+/', '', (string) $req->get_param('phone'));
+      if (strlen($phone) === 12 && substr($phone, 0, 2) === '91') $phone = substr($phone, 2);
+      if (strlen($phone) !== 10) {
+        return new WP_Error('invalid_phone', 'Please enter a valid 10-digit mobile number.', ['status' => 400]);
+      }
+
+      $otp = (string) wp_rand(100000, 999999);
+      set_transient('poshvik_otp_' . $phone, $otp, 5 * MINUTE_IN_SECONDS);
+      $sms_sent = poshvik_send_sms_otp($phone, $otp);
+
+      return [
+        'sent'     => true,
+        'sms_mode' => $sms_sent ? 'live' : 'test',
+        'demo_otp' => $sms_sent ? null : $otp,
+      ];
+    },
+  ]);
+
+  register_rest_route('poshvik/v1', '/auth/otp-verify', [
+    'methods'             => 'POST',
+    'permission_callback' => '__return_true',
+    'callback'            => function (WP_REST_Request $req) {
+      $phone = preg_replace('/\D+/', '', (string) $req->get_param('phone'));
+      if (strlen($phone) === 12 && substr($phone, 0, 2) === '91') $phone = substr($phone, 2);
+      $otp = trim((string) $req->get_param('otp'));
+      $saved = get_transient('poshvik_otp_' . $phone);
+
+      if (!$saved || $saved !== $otp) {
+        return new WP_Error('invalid_otp', 'Invalid or expired OTP. Please try again.', ['status' => 401]);
+      }
+      delete_transient('poshvik_otp_' . $phone);
+
+      $login = '91' . $phone;
+      $user  = get_user_by('login', $login);
+      $event = 'login';
+
+      if (!$user) {
+        $email   = $login . '@customer.poshvik.com';
+        $user_id = wp_create_user($login, wp_generate_password(24, true), $email);
+        if (is_wp_error($user_id)) return $user_id;
+        wp_update_user(['ID' => $user_id, 'display_name' => '+91 ' . $phone, 'role' => 'subscriber']);
+        update_user_meta($user_id, 'poshvik_phone', $phone);
+        $user  = get_user_by('id', $user_id);
+        $event = 'register';
+      }
+
+      wp_set_current_user($user->ID);
+      wp_set_auth_cookie($user->ID, true);
+      poshvik_log_activity($user->ID, $user->display_name, $user->user_email, $event, 'mobile_otp', $phone);
+
+      return [
+        'user' => [
+          'id'    => $user->ID,
+          'name'  => $user->display_name,
+          'email' => $user->user_email,
+          'phone' => $phone,
+        ],
+      ];
+    },
+  ]);
   register_rest_route('poshvik/v1', '/auth/register', [
     'methods'             => 'POST',
     'permission_callback' => '__return_true',
@@ -297,15 +394,16 @@ function poshvik_admin_customers_page() {
   $table = $wpdb->prefix . 'poshvik_customer_logs';
   $logs = $wpdb->get_results("SELECT * FROM $table ORDER BY id DESC LIMIT 200");
   echo '<div class="wrap"><h1>Customer Registrations &amp; Login Activity</h1>';
-  echo '<table class="widefat striped"><thead><tr><th>ID</th><th>User ID</th><th>Name</th><th>Email</th><th>Event</th><th>Provider</th><th>IP Address</th><th>Date &amp; Time</th></tr></thead><tbody>';
+  echo '<table class="widefat striped"><thead><tr><th>ID</th><th>User ID</th><th>Name</th><th>Mobile / Email</th><th>Event</th><th>Provider</th><th>IP Address</th><th>Date &amp; Time</th></tr></thead><tbody>';
   foreach ($logs as $l) {
+    $contact = !empty($l->customer_phone) ? '+91 ' . esc_html($l->customer_phone) : esc_html($l->customer_email);
     echo '<tr>';
     echo '<td>' . (int) $l->id . '</td>';
     echo '<td>' . (int) $l->user_id . '</td>';
     echo '<td>' . esc_html($l->customer_name) . '</td>';
-    echo '<td>' . esc_html($l->customer_email) . '</td>';
+    echo '<td>' . $contact . '</td>';
     echo '<td><strong>' . esc_html(strtoupper($l->event_type)) . '</strong></td>';
-    echo '<td>' . esc_html(ucfirst($l->auth_provider)) . '</td>';
+    echo '<td>' . esc_html($l->auth_provider) . '</td>';
     echo '<td>' . esc_html($l->ip_address) . '</td>';
     echo '<td>' . esc_html($l->created_at) . '</td>';
     echo '</tr>';
@@ -316,12 +414,22 @@ function poshvik_admin_customers_page() {
 
 function poshvik_admin_settings_page() {
   if (isset($_POST['poshvik_save_settings']) && check_admin_referer('poshvik_settings_nonce')) {
+    update_option('poshvik_fast2sms_key', sanitize_text_field($_POST['fast2sms_key'] ?? ''));
+    update_option('poshvik_msg91_key', sanitize_text_field($_POST['msg91_key'] ?? ''));
+    update_option('poshvik_msg91_template', sanitize_text_field($_POST['msg91_template'] ?? ''));
     update_option('poshvik_google_client_id', sanitize_text_field($_POST['google_client_id'] ?? ''));
     echo '<div class="notice notice-success"><p>Settings saved.</p></div>';
   }
+  $f2s = get_option('poshvik_fast2sms_key', '');
+  $m91 = get_option('poshvik_msg91_key', '');
+  $tpl = get_option('poshvik_msg91_template', '');
   $cid = get_option('poshvik_google_client_id', '');
-  echo '<div class="wrap"><h1>Poshvik Store Settings</h1><form method="post">';
+  echo '<div class="wrap"><h1>Poshvik Store Settings (SMS OTP &amp; Google Login)</h1><form method="post">';
   wp_nonce_field('poshvik_settings_nonce');
-  echo '<table class="form-table"><tr><th>Google OAuth Client ID</th><td><input type="text" name="google_client_id" value="' . esc_attr($cid) . '" class="regular-text" placeholder="1234567890-abc.apps.googleusercontent.com" /><p class="description">Optional: Paste your Google Cloud Web OAuth Client ID to enable 1-click Google Sign-In for customers.</p></td></tr></table>';
-  echo '<p><button type="submit" name="poshvik_save_settings" value="1" class="button button-primary">Save Settings</button></p></form></div>';
+  echo '<table class="form-table">';
+  echo '<tr><th>Fast2SMS API Key (Recommended India)</th><td><input type="text" name="fast2sms_key" value="' . esc_attr($f2s) . '" class="regular-text" placeholder="Your Fast2SMS API Key" /><p class="description">Leave blank for Test OTP mode, or paste Fast2SMS key for live SMS OTPs.</p></td></tr>';
+  echo '<tr><th>MSG91 AuthKey (Optional)</th><td><input type="text" name="msg91_key" value="' . esc_attr($m91) . '" class="regular-text" placeholder="MSG91 AuthKey" /></td></tr>';
+  echo '<tr><th>MSG91 OTP Template ID</th><td><input type="text" name="msg91_template" value="' . esc_attr($tpl) . '" class="regular-text" placeholder="MSG91 Template ID" /></td></tr>';
+  echo '<tr><th>Google OAuth Client ID (Optional)</th><td><input type="text" name="google_client_id" value="' . esc_attr($cid) . '" class="regular-text" placeholder="1234567890-abc.apps.googleusercontent.com" /></td></tr>';
+  echo '</table><p><button type="submit" name="poshvik_save_settings" value="1" class="button button-primary">Save Settings</button></p></form></div>';
 }
