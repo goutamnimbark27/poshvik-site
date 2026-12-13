@@ -332,8 +332,8 @@ body {
 .stage-card:nth-child(2) { width: 154px; height: 215px; z-index: 3; animation-delay: 0.45s; }
 .stage-card:nth-child(3) { animation-delay: 0.9s; }
 .stage-card:hover { transform: translateY(-10px) scale(1.04); }
-.stage-card img { width: 100%; height: 138px; object-fit: cover; display: block; }
-.stage-card:nth-child(2) img { height: 165px; }
+.stage-card img { width: 100%; height: 138px; object-fit: cover; object-position: center 40%; display: block; }
+.stage-card:nth-child(2) img { height: 165px; object-position: center 40%; }
 .stage-card-cap { padding: 7px 6px; text-align: center; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; border-top: 2px solid var(--ink); }
 
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -361,17 +361,22 @@ body {
 .flavour-card:hover { transform: translateY(-4px); box-shadow: var(--hard-shadow); }
 
 .flavour-top {
-  height: 155px;
-  padding: 12px;
-  display: grid;
-  place-items: center;
+  height: 190px;
+  padding: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .flavour-top img {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center 42%;
   border-radius: 12px;
   border: 1.5px solid var(--ink);
+  display: block;
 }
 
 .flavour-foot {
@@ -411,14 +416,21 @@ body {
 .bs-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.09); }
 
 .bs-media {
-  height: 210px;
+  height: 240px;
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 12px;
   cursor: pointer;
+  background: #ede6da;
 }
 
-.bs-media img { width: 100%; height: 100%; object-fit: cover; }
+.bs-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
 
 .bs-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; cursor: pointer; }
 .bs-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 10px; }
@@ -571,7 +583,7 @@ body {
   background: var(--white);
 }
 
-.dish-img-box img { width: 100%; height: 100%; object-fit: cover; }
+.dish-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
 
 /* 9. POSHvik Veda (Soft Sage-Mint Section) */
 .veda-section {
