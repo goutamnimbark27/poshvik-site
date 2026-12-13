@@ -40,7 +40,9 @@ $theme_uri = esc_url(get_template_directory_uri());
           <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="text" id="navSearch" class="nav-search" placeholder='Search "Red Chilli"' />
         </div>
-        <button class="offer-pill-btn" id="authNavBtn" onclick="openAuthModal()" type="button">Login / Sign Up</button>
+        <button class="account-circle-btn" id="authNavBtn" onclick="openAuthModal()" type="button" aria-label="Account Login">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
         <button class="cart-btn" id="openCartBtn" type="button">
           <span>Cart</span>
           <span class="cart-badge" id="cartCount">0</span>

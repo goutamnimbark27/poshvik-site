@@ -82,7 +82,13 @@ async function wpApi(path, body) {
 function renderAuthBtn() {
   const btn = $('#authNavBtn');
   if (!btn) return;
-  btn.textContent = state.user ? `Hi, ${state.user.name.split(' ')[0]}` : 'Login / Sign Up';
+  if (state.user) {
+    btn.classList.add('logged-in');
+    btn.title = `Signed in as ${state.user.name}`;
+  } else {
+    btn.classList.remove('logged-in');
+    btn.title = 'Login / Sign Up';
+  }
 }
 
 window.openAuthModal = function () {

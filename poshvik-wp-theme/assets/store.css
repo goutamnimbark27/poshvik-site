@@ -138,6 +138,47 @@ body {
 .nav-search:focus { border-color: var(--ink); width: 255px; }
 .nav-search-icon { position: absolute; left: 12px; pointer-events: none; color: #555; }
 
+.account-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid #d9d9d9;
+  background: var(--cream);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.account-circle-btn:hover {
+  border-color: var(--ink);
+  background: var(--white);
+}
+
+.account-circle-btn.logged-in::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 1.5px solid var(--white);
+}
+
+.offer-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+}
+
 .cart-btn {
   display: inline-flex;
   align-items: center;
