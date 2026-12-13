@@ -3,49 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poshvik — स्वाद भी, पोषण भी | Pure Cool-Ground Indian Spices</title>
-  <meta name="description" content="Poshvik brings 100% pure, cool-ground Red Chilli Powder, Salem Turmeric Powder, and Roasted Coriander Powder—zero fillers, zero artificial dyes, zip-lock fresh." />
+  <title>Poshvik — स्वाद भी, पोषण भी | Pure Indian Spices at ₹600/kg</title>
+  <meta name="description" content="Poshvik pure cool-ground Red Chilli, Turmeric & Coriander Powder at ₹600/kg. Zip-lock fresh, zero fillers, zero artificial dye." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Lilita+One&family=Noto+Sans+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Heritage Marquee -->
-  <div class="marquee-bar" aria-label="Poshvik quality promises">
+  <!-- Top Black Marquee -->
+  <div class="marquee-bar">
     <div class="marquee-track">
-      <span class="marquee-item"><span class="marquee-diamond"></span> Cool-Ground Below 35°C &bull; Volatile Oils Locked</span>
-      <span class="marquee-item"><span class="marquee-diamond"></span> 100% Pure &bull; Zero Fillers &bull; Zero Artificial Dye</span>
-      <span class="marquee-item"><span class="marquee-diamond"></span> Phase 1 Trio: Red Chilli &bull; Turmeric &bull; Coriander</span>
-      <span class="marquee-item"><span class="marquee-diamond"></span> Free Shipping Above ₹499 &bull; Code POSHVIK15</span>
-      <span class="marquee-item"><span class="marquee-diamond"></span> Cool-Ground Below 35°C &bull; Volatile Oils Locked</span>
-      <span class="marquee-item"><span class="marquee-diamond"></span> 100% Pure &bull; Zero Fillers &bull; Zero Artificial Dye</span>
-      <span class="marquee-item"><span class="marquee-diamond"></span> Phase 1 Trio: Red Chilli &bull; Turmeric &bull; Coriander</span>
-      <span class="marquee-item"><span class="marquee-diamond"></span> Free Shipping Above ₹499 &bull; Code POSHVIK15</span>
+      <span class="marquee-item"><span class="marquee-plus">+</span> COOL-GROUND IN INDIA</span>
+      <span class="marquee-item"><span class="marquee-plus">+</span> FLAT ₹600 / KG LAUNCH RATE</span>
+      <span class="marquee-item"><span class="marquee-plus">+</span> FREE DELIVERY ABOVE ₹499</span>
+      <span class="marquee-item"><span class="marquee-plus">+</span> ZIP-LOCK PACKS, SO NOTHING GOES STALE</span>
+      <span class="marquee-item"><span class="marquee-plus">+</span> COOL-GROUND IN INDIA</span>
+      <span class="marquee-item"><span class="marquee-plus">+</span> FLAT ₹600 / KG LAUNCH RATE</span>
+      <span class="marquee-item"><span class="marquee-plus">+</span> FREE DELIVERY ABOVE ₹499</span>
+      <span class="marquee-item"><span class="marquee-plus">+</span> ZIP-LOCK PACKS, SO NOTHING GOES STALE</span>
     </div>
   </div>
 
-  <!-- Sticky Navbar -->
+  <!-- Crisp White Sticky Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand" aria-label="Poshvik Home">
-        <img src="./assets/poshvik-logo.jpg" alt="POSHविक — स्वाद भी, पोषण भी" class="brand-img" />
+        <img src="./assets/poshvik-logo.jpg" alt="POSHविक" class="brand-img" />
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#shelves">Launch Spices</a>
+      <nav class="nav-links">
+        <a href="#shelves">Shop</a>
+        <a href="#picker">Masala Picker</a>
         <a href="#roadmap">Coming Soon</a>
-        <a href="#purity">Purity Lab</a>
-        <a href="#vip">Spice Club</a>
+        <a href="#purity">Purity</a>
       </nav>
 
-      <div class="nav-actions">
-        <button class="btn-outline-sm" id="openSearchBtn" type="button" aria-label="Search spices">
-          <span>Search</span>
-          <span class="kbd">Ctrl K</span>
-        </button>
-        <button class="cart-btn" id="openCartBtn" type="button" aria-label="Open spice box">
-          <span>Spice Box</span>
+      <div class="nav-right">
+        <div class="nav-search-wrap">
+          <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="navSearch" class="nav-search" placeholder='Search "Red Chilli"' aria-label="Search spices" />
+        </div>
+        <button class="offer-pill-btn" onclick="openOfferModal()" type="button">25% OFF</button>
+        <button class="cart-btn" id="openCartBtn" type="button">
+          <span>Cart</span>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
@@ -53,160 +54,123 @@
   </header>
 
   <main>
-    <!-- Editorial Split Hero -->
-    <section class="hero container">
-      <div class="hero-grid">
+    <!-- ZOFF-Style Color-Blocked Animated Hero Carousel -->
+    <section class="hero-carousel slide-mint" id="heroCarousel">
+      <div class="container hero-grid">
         <div>
-          <div class="hero-eyebrow">Phase 1 Launch &bull; Cool-Ground Below 35°C</div>
-          <div class="hero-tagline">&bull; स्वाद भी, पोषण भी &bull;</div>
-          <h1>
-            Pure Indian <em>masale</em>, crafted without compromise.
-          </h1>
-          <p class="hero-sub">
-            Beginning with the three foundational pillars of every Indian kitchen: <strong>Red Chilli</strong>, <strong>Salem Turmeric</strong>, and <strong>Roasted Coriander</strong>. Single-origin, lab-tested, and zip-lock sealed for lasting aroma.
-          </p>
-          <div class="hero-ctas">
-            <a href="#shelves" class="btn-primary">Explore Launch Spices &rarr;</a>
-            <a href="#roadmap" class="btn-secondary">Upcoming Pantry</a>
-          </div>
-          <div class="hero-metrics">
-            <div>
-              <span class="metric-val">&lt; 35°C</span>
-              <span class="metric-lbl">Cool-Grind Temp</span>
-            </div>
-            <div>
-              <span class="metric-val">3.5%+</span>
-              <span class="metric-lbl">Haldi Curcumin</span>
-            </div>
-            <div>
-              <span class="metric-val">0%</span>
-              <span class="metric-lbl">Fillers or Dyes</span>
-            </div>
+          <div class="hero-kicker" id="heroKicker">POSHVIK LAUNCH &bull; ₹600 / KG FLAT RATE</div>
+          <h1 class="hero-headline" id="heroHeadline">Cook it.<br/>Spice it.<br/>Love every bite.</h1>
+          <p class="hero-sub" id="heroSub">Pure, cool-ground Red Chilli, Salem Turmeric & Roasted Coriander. Zero fillers, zero colour — just real Indian flavour.</p>
+          <div class="hero-rate-badge">
+            <span>100% Pure Spices</span>
+            <span style="color:var(--orange);">&bull;</span>
+            <span>₹600 / kg (100g ₹60 &bull; 500g ₹300)</span>
           </div>
         </div>
 
-        <!-- Obsidian Mandala Showcase -->
-        <aside class="hero-showcase" aria-label="Poshvik Heritage Craftsmanship">
-          <div class="hs-top">
-            <span class="hs-badge">HERITAGE BATCH #TRIO-01</span>
-            <span class="mono" style="font-size:0.7rem;color:var(--gold-light);">100% PURE</span>
-          </div>
-          <div class="mandala-wrap">
-            <img src="./assets/poshvik-mandala.jpg" alt="Poshvik Spice &amp; Dry-Fruit Mandala" class="mandala-img" />
-          </div>
-          <div class="hs-bottom">
-            <div>
-              <div class="hs-title">The Essential Kitchen Trio</div>
-              <div class="hs-sub">CHILLI &bull; TURMERIC &bull; CORIANDER (3 &times; 200G)</div>
+        <div class="hero-visual-stage">
+          <div class="sunburst-circle"></div>
+          <div class="hero-trio-stage">
+            <div class="stage-pouch">
+              <img src="./assets/spice-coriander.jpg" alt="Coriander Powder" />
+              <div class="stage-pouch-lbl">Coriander</div>
             </div>
-            <button class="btn-gold" onclick="addToCart('starter-trio', 1)">Add ₹379</button>
+            <div class="stage-pouch">
+              <img src="./assets/spice-turmeric.jpg" alt="Turmeric Powder" />
+              <div class="stage-pouch-lbl">Turmeric</div>
+            </div>
+            <div class="stage-pouch">
+              <img src="./assets/spice-chilli.jpg" alt="Red Chilli Powder" />
+              <div class="stage-pouch-lbl">Red Chilli</div>
+            </div>
           </div>
-        </aside>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Pill + Slide Dots -->
+      <div class="floating-cta-wrap">
+        <a href="#shelves" class="floating-black-pill">✨ Shop Best Sellers</a>
+        <div class="slide-dots" id="slideDots"></div>
       </div>
     </section>
 
     <!-- Launch Spices Shelf -->
-    <section class="section section-alt" id="shelves">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker">Phase 1 Collection</div>
-            <h2 class="sec-title">Shop by <em>what’s cooking</em> today.</h2>
-          </div>
+    <section class="section container" id="shelves">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Phase 1 Launch Shelf &bull; ₹600 / kg</div>
+          <h2 class="sec-title">Shop by what’s cooking.</h2>
         </div>
-
-        <div class="mood-pills" id="moodPills" role="group" aria-label="Filter by cooking mood"></div>
-
-        <div class="product-grid" id="productGrid"></div>
       </div>
+
+      <div class="mood-pills" id="moodPills"></div>
+      <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <!-- Interactive Masala Selector -->
+    <!-- Gamified Masala Picker -->
     <section class="section container" id="picker">
       <div class="picker-box">
         <div>
-          <div class="sec-kicker" style="color:var(--gold-light);">Interactive Selector</div>
-          <h2 class="sec-title" style="color:#ffffff;margin-bottom:12px;">
-            Can’t decide? Let the <em>masala choose</em>.
-          </h2>
-          <p style="color:#b7c4bc;font-size:0.95rem;margin-bottom:24px;max-width:460px;">
-            Spin our spice selector to pick a single-origin pouch or add our 3-in-1 Starter Trio directly to your kitchen shelf.
+          <div class="sec-kicker" style="color:var(--yellow);">Interactive Picker</div>
+          <h2 class="picker-title-3d">Can’t decide? Let the masala choose.</h2>
+          <p style="color:#d6e4dc;margin-bottom:22px;max-width:460px;">
+            Spin to pick between our pure Red Chilli, Turmeric, Coriander, or Starter Trio — all at flat ₹600/kg.
           </p>
-          <button class="btn-gold" id="spinBtn" type="button">Recommend a Spice</button>
+          <button class="offer-pill-btn" id="spinBtn" type="button" style="padding:12px 24px;font-size:0.94rem;">Spin Masala Wheel</button>
         </div>
 
         <div class="picker-result">
-          <img id="pickerThumb" class="picker-thumb" src="./assets/spice-chilli.jpg" alt="Featured spice" />
+          <img id="pickerThumb" class="picker-thumb" src="./assets/spice-chilli.jpg" alt="Picked Spice" />
           <div style="flex:1;">
-            <div class="mono" style="font-size:0.68rem;color:var(--gold-light);margin-bottom:4px;">CURATED PICK</div>
-            <div id="pickerTitle" style="font-family:var(--font-serif);font-size:1.35rem;font-weight:700;">Pure Red Chilli Powder</div>
-            <div id="pickerMeta" style="font-size:0.8rem;color:#b7c4bc;margin-bottom:12px;">Guntur &amp; Byadgi &bull; From ₹89</div>
-            <button class="btn-secondary" id="pickerAdd" data-id="red-chilli" style="color:var(--gold-light);border-color:rgba(196,151,70,0.4);padding:7px 14px;font-size:0.8rem;">+ Add to Spice Box</button>
+            <div class="mono" style="font-size:0.7rem;color:var(--orange);font-weight:700;">TODAY'S PICK</div>
+            <div id="pickerTitle" style="font-size:1.2rem;font-weight:800;">Red Chilli Powder</div>
+            <div id="pickerMeta" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">Guntur &amp; Byadgi &bull; ₹600/kg</div>
+            <button class="add-btn" id="pickerAdd" data-id="red-chilli">+ Add to Cart</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Coming Soon Pantry Roadmap -->
-    <section class="section section-alt" id="roadmap">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker">Expanding Soon</div>
-            <h2 class="sec-title">Next in the <em>Poshvik pantry</em>.</h2>
-          </div>
-          <span class="mono" style="font-size:0.75rem;color:var(--ink-subtle);">PHASE 2 &amp; 3 ROADMAP</span>
+    <!-- Coming Soon Roadmap -->
+    <section class="section container" id="roadmap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Expanding Soon</div>
+          <h2 class="sec-title">Next in the Poshvik pantry.</h2>
         </div>
-        <div class="roadmap-grid" id="roadmapGrid"></div>
       </div>
+      <div class="roadmap-grid" id="roadmapGrid"></div>
     </section>
 
     <!-- Purity Lab -->
     <section class="section container" id="purity">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">The Poshvik Standard</div>
-          <h2 class="sec-title">Why Poshvik beats <em>ordinary packaged</em> masale.</h2>
+          <div class="sec-kicker">The Poshvik Promise</div>
+          <h2 class="sec-title">Cool-ground purity you can taste.</h2>
         </div>
       </div>
-
       <div class="purity-grid">
         <article class="purity-card">
           <span class="purity-num">01 / COOL-GROUND</span>
-          <h3>Grinding Below 35°C</h3>
-          <p>High-heat mills burn essential oils. Our cool-grinding keeps natural pungency, colour, and aroma intact.</p>
+          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">Below 35°C Milling</h3>
+          <p style="font-size:0.88rem;color:var(--ink-soft);">Locks natural essential oils, colour, and bold tadka aroma.</p>
         </article>
         <article class="purity-card">
           <span class="purity-num">02 / ZERO FILLERS</span>
-          <h3>No Starch, Bran or Dye</h3>
-          <p>100% pure whole spice—no Sudan red in chilli, no lead chromate in turmeric, no husk in coriander.</p>
+          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">No Starch or Dye</h3>
+          <p style="font-size:0.88rem;color:var(--ink-soft);">100% pure whole spices—zero Sudan red, zero lead chromate.</p>
         </article>
         <article class="purity-card">
           <span class="purity-num">03 / ZIP-LOCK FRESH</span>
-          <h3>Aroma-Lock Pouches</h3>
-          <p>Food-grade, moisture-barrier resealable pouches preserve freshness from the first spoon to the last.</p>
+          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">Aroma-Lock Pouches</h3>
+          <p style="font-size:0.88rem;color:var(--ink-soft);">Resealable moisture-barrier packs so nothing ever goes stale.</p>
         </article>
         <article class="purity-card">
-          <span class="purity-num">04 / LAB TESTED</span>
-          <h3>Batch Traceability</h3>
-          <p>Single-origin sourcing from Guntur, Salem, and Kota—verified for curcumin %, moisture, and purity.</p>
+          <span class="purity-num">04 / FLAT RATE</span>
+          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">Transparent ₹600/kg</h3>
+          <p style="font-size:0.88rem;color:var(--ink-soft);">Honest direct-from-source pricing across all 3 launch spices.</p>
         </article>
-      </div>
-    </section>
-
-    <!-- VIP Spice Club -->
-    <section class="section container" id="vip">
-      <div class="newsletter">
-        <div class="sec-kicker">Poshvik Spice Club</div>
-        <h2 class="sec-title">Get <em>15% off</em> &amp; early pantry drops.</h2>
-        <p style="color:var(--ink-muted);max-width:500px;margin:10px auto 0;font-size:0.94rem;">
-          Join our launch list for fresh-grind alerts and early access when Dry Fruits, Chakki Atta, Basmati Rice &amp; Masala Chai go live.
-        </p>
-        <form class="nl-form" id="nlForm">
-          <input type="email" id="nlEmail" placeholder="Enter your email address" required aria-label="Email address" />
-          <button type="submit" class="btn-primary">Join Spice Club</button>
-        </form>
-        <p id="nlMsg" class="mono" style="font-size:0.78rem;color:var(--emerald);margin-top:12px;min-height:20px;"></p>
       </div>
     </section>
   </main>
@@ -216,30 +180,27 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div style="font-family:var(--font-serif);font-size:1.65rem;font-weight:700;color:#fff;margin-bottom:6px;">POSHविक</div>
-          <div style="font-size:0.84rem;color:var(--gold-light);margin-bottom:10px;">&bull; स्वाद भी, पोषण भी &bull;</div>
-          <p style="font-size:0.86rem;max-width:340px;color:#b7c4bc;">
-            Pure, cool-ground Indian spices starting with Red Chilli, Turmeric, and Coriander—expanding soon into Dry Fruits, Atta, Rice &amp; Masala Chai.
-          </p>
+          <div style="font-family:var(--font-display);font-size:1.8rem;color:#ffffff;margin-bottom:6px;">POSHविक</div>
+          <div style="color:var(--yellow);font-weight:700;font-size:0.88rem;margin-bottom:10px;">&bull; स्वाद भी, पोषण भी &bull;</div>
+          <p style="font-size:0.88rem;max-width:340px;">Pure Red Chilli, Turmeric & Coriander at ₹600/kg. Expanding soon into Dry Fruits, Atta, Rice & Masala Chai.</p>
         </div>
         <div class="footer-col">
           <h4>Launch Spices</h4>
           <a href="#shelves">Red Chilli Powder</a>
           <a href="#shelves">Turmeric Powder</a>
           <a href="#shelves">Coriander Powder</a>
-          <a href="#shelves">Starter Kitchen Trio</a>
+          <a href="#shelves">Essential Kitchen Trio</a>
         </div>
         <div class="footer-col">
-          <h4>Pantry &amp; Contact</h4>
+          <h4>Upcoming &amp; Contact</h4>
           <a href="#roadmap">Dry Fruits &amp; Atta</a>
           <a href="#roadmap">Rice &amp; Masala Chai</a>
           <a href="mailto:hello@poshvik.com">hello@poshvik.com</a>
-          <a href="#">poshvik.com</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Poshvik Spices. All rights reserved.</span>
-        <span class="mono">COOL-GROUND PURITY &bull; POSHVIK.COM</span>
+        <span class="mono">POSHVIK.COM &bull; ₹600/KG LAUNCH</span>
       </div>
     </div>
   </footer>
@@ -248,47 +209,72 @@
   <div class="backdrop" id="backdrop"></div>
 
   <!-- Slide-Over Cart Drawer -->
-  <aside class="drawer" id="cartDrawer" aria-label="Spice box">
+  <aside class="drawer" id="cartDrawer">
     <div class="drawer-head">
-      <h3 style="font-family:var(--font-serif);font-size:1.4rem;color:var(--emerald-dark);">Your Spice Box</h3>
-      <button class="close-btn" onclick="closeModals()" aria-label="Close spice box">✕</button>
+      <h3 style="font-weight:800;font-size:1.2rem;">Your Cart</h3>
+      <button class="close-btn" onclick="closeModals()">✕</button>
     </div>
     <div class="ship-bar-wrap">
-      <div id="shipText">Add ₹499 more for Free Express Shipping</div>
+      <div id="shipText">Add ₹499 more for Free Delivery</div>
       <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
     </div>
     <div class="drawer-body" id="cartItems"></div>
     <div class="drawer-foot">
       <div class="promo-row">
-        <input type="text" id="promoInput" placeholder="Promo code (POSHVIK15)" aria-label="Promo code" />
-        <button class="btn-secondary" id="applyPromoBtn" type="button" style="padding:8px 14px;font-size:0.8rem;">Apply</button>
+        <input type="text" id="promoInput" placeholder="Promo (POSHVIK25 / PACK2SAVE5)" />
+        <button class="add-btn" id="applyPromoBtn" type="button" style="padding:8px 14px;">Apply</button>
       </div>
-      <div id="promoNote" class="mono" style="font-size:0.72rem;color:var(--ink-subtle);margin-bottom:12px;">Use code POSHVIK15 for 15% off</div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <span style="font-weight:600;font-size:0.92rem;">Estimated Total</span>
-        <span id="cartSubtotal" style="font-size:1.3rem;font-weight:700;color:var(--emerald-dark);">₹0</span>
+      <div id="promoNote" class="mono" style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;">Try POSHVIK25 for 25% off</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span style="font-weight:700;">Total</span>
+        <span id="cartSubtotal" style="font-size:1.35rem;font-weight:800;">₹0</span>
       </div>
-      <button class="btn-primary" id="checkoutBtn" type="button" style="width:100%;justify-content:center;">Request Pre-Order Dispatch &rarr;</button>
+      <button class="add-btn" id="checkoutBtn" type="button" style="width:100%;padding:13px;">Request Pre-Order Dispatch →</button>
     </div>
   </aside>
 
-  <!-- Search Modal (Ctrl+K) -->
-  <div class="modal" id="searchModal" role="dialog" aria-label="Search spices">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong class="mono" style="font-size:0.75rem;color:var(--ink-subtle);">INSTANT SPICE SEARCH</strong>
-      <button class="close-btn" onclick="closeModals()" aria-label="Close search">✕</button>
-    </div>
-    <input type="text" id="searchInput" class="search-input" placeholder="Search chilli, turmeric, coriander, trio..." />
-    <div class="search-results" id="searchResults"></div>
-  </div>
-
   <!-- Quick View Modal -->
-  <div class="modal" id="quickViewModal" role="dialog" aria-label="Product details">
+  <div class="modal" id="quickViewModal">
     <div id="qvContent"></div>
   </div>
 
+  <!-- ZOFF-Style 25% OFF / Pack Quantity Offers Split Modal -->
+  <div class="modal offer-modal" id="offerModal">
+    <div class="offer-grid">
+      <div class="offer-left">
+        <div style="font-weight:800;letter-spacing:0.12em;font-size:0.85rem;">POSHविक</div>
+        <div class="offer-big">25%<br/>OFF</div>
+        <div style="font-weight:800;font-size:1.2rem;color:var(--ink);">On First Order</div>
+        <p style="font-size:0.86rem;color:var(--ink);margin-bottom:16px;">Spice up your first purchase at ₹600/kg.</p>
+        <div style="display:flex;gap:8px;">
+          <img src="./assets/spice-coriander.jpg" alt="Coriander" style="width:74px;height:74px;object-fit:cover;border-radius:12px;border:2px solid var(--ink);" />
+          <img src="./assets/spice-turmeric.jpg" alt="Turmeric" style="width:74px;height:74px;object-fit:cover;border-radius:12px;border:2px solid var(--ink);" />
+          <img src="./assets/spice-chilli.jpg" alt="Red Chilli" style="width:74px;height:74px;object-fit:cover;border-radius:12px;border:2px solid var(--ink);" />
+        </div>
+      </div>
+
+      <div class="offer-right">
+        <button class="close-btn" onclick="closeModals()" style="position:absolute;top:14px;right:14px;">✕</button>
+        <div class="mono" style="font-size:0.72rem;color:var(--orange);font-weight:700;margin-bottom:6px;">PACK QUANTITY OFFERS</div>
+        <h3 class="offer-title-3d">Save more when you stock up.</h3>
+        <div style="font-size:0.82rem;color:var(--ink-soft);line-height:1.55;">
+          <div><strong>PACK2SAVE5:</strong> 5% off when you buy 2+ items.</div>
+          <div><strong>PACK3SAVE10:</strong> 10% off when you buy 3+ items.</div>
+          <div><strong>PACK6SAVE15:</strong> 15% off when you buy 6+ items.</div>
+        </div>
+        <form id="offerForm">
+          <input type="email" id="offerEmail" class="offer-input" placeholder="you@email.com" required />
+          <button type="submit" class="offer-submit">Send me my code →</button>
+        </form>
+        <div style="text-align:center;margin-top:12px;">
+          <button type="button" onclick="closeModals()" style="background:none;border:none;text-decoration:underline;font-family:var(--font-mono);font-size:0.74rem;cursor:pointer;">NO THANKS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
 
   <script src="./app.js"></script>
 </body>
