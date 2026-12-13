@@ -1,216 +1,133 @@
 const PRODUCTS = [
   {
-    id: 'ratnagiri-alphonso',
-    name: 'Ratnagiri Alphonso (Hapus)',
-    emoji: '🥭',
-    shelf: 'mangoes',
-    moods: ['gifting', 'smoothie', 'kids'],
-    origin: 'Ratnagiri, Maharashtra',
-    badge: 'GI-Tagged',
-    freshness: 'Harvested < 24h',
-    weight: '1 Dozen (~2.4 kg)',
-    price: 1299,
+    id: 'red-chilli',
+    name: 'Poshvik Red Chilli Powder',
+    subtitle: 'Kashmiri & Guntur Lal Mirch',
+    emoji: '🌶️',
+    theme: 'theme-chili',
+    moods: ['tadka', 'daily', 'combo'],
+    origin: 'Guntur & Byadgi',
+    badge: 'No Artificial Dye',
+    freshness: 'Cool-Ground < 35°C',
     rating: 4.9,
-    desc: 'Hay-ripened, 100% carbide-free Alphonso mangoes with rich saffron pulp and floral aroma.',
-    batch: 'BATCH #RAT-204 • Brix 19.4°'
+    desc: 'Vibrant natural crimson colour with balanced heat and smoky aroma—stemless whole chillies ground cold to lock volatile oils.',
+    batch: 'BATCH #CHI-104 • Zero Sudan Dye',
+    packs: [
+      { label: '100g', price: 89 },
+      { label: '200g', price: 165 },
+      { label: '500g', price: 379 }
+    ]
   },
   {
-    id: 'kinnaur-royal-apple',
-    name: 'Kinnaur Royal Gala Apples',
-    emoji: '🍎',
-    shelf: 'himalayan',
-    moods: ['kids', 'workout', 'detox'],
-    origin: 'Kinnaur, Himachal Pradesh',
-    badge: 'Zero Wax',
-    freshness: 'Harvested < 36h',
-    weight: '1.5 kg Box',
-    price: 549,
-    rating: 4.8,
-    desc: 'High-altitude mountain crunch with natural honey-sweetness and zero artificial wax polish.',
-    batch: 'BATCH #KIN-118 • Altitude 8,200 ft'
-  },
-  {
-    id: 'mahabaleshwar-berry',
-    name: 'Mahabaleshwar Strawberries',
-    emoji: '🍓',
-    shelf: 'berries',
-    moods: ['smoothie', 'kids', 'detox'],
-    origin: 'Mahabaleshwar, Maharashtra',
-    badge: 'Morning Pick',
-    freshness: 'Harvested < 18h',
-    weight: '500g Punnet',
-    price: 399,
+    id: 'turmeric',
+    name: 'Poshvik Turmeric Powder',
+    subtitle: 'Single-Origin Salem Haldi',
+    emoji: '✨',
+    theme: 'theme-turmeric',
+    moods: ['daily', 'immunity', 'combo'],
+    origin: 'Salem & Erode, TN',
+    badge: '3.5%+ Curcumin',
+    freshness: 'Cool-Ground < 35°C',
     rating: 4.9,
-    desc: 'Dew-fresh ruby strawberries picked at dawn and dispatched in breathable cushioned punnets.',
-    batch: 'BATCH #MAH-089 • Grade A+'
+    desc: 'Deep golden, high-curcumin heirloom haldi fingers—earthy, aromatic, and 100% free from lead chromate or starch fillers.',
+    batch: 'BATCH #TUR-208 • Lab Certified 3.6%',
+    packs: [
+      { label: '100g', price: 79 },
+      { label: '200g', price: 149 },
+      { label: '500g', price: 349 }
+    ]
   },
   {
-    id: 'nashik-sonaka-grapes',
-    name: 'Nashik Seedless Green Grapes',
-    emoji: '🍇',
-    shelf: 'berries',
-    moods: ['kids', 'workout', 'detox'],
-    origin: 'Nashik Valley, Maharashtra',
-    badge: 'Residue Tested',
-    freshness: 'Harvested < 24h',
-    weight: '1 kg Pack',
-    price: 249,
-    rating: 4.7,
-    desc: 'Crisp, juicy, export-grade seedless clusters tested across 120+ pesticide parameters.',
-    batch: 'BATCH #NAS-302 • Lab Cleared'
-  },
-  {
-    id: 'gir-kesar-mango',
-    name: 'Gir Kesar Heritage Box',
-    emoji: '🥭',
-    shelf: 'mangoes',
-    moods: ['smoothie', 'gifting'],
-    origin: 'Talala Gir, Gujarat',
-    badge: 'GI-Tagged',
-    freshness: 'Harvested < 30h',
-    weight: '2 kg Box',
-    price: 899,
-    rating: 4.9,
-    desc: 'Velvety, saffron-hued Kesar mangoes from single-origin orchards bordering Gir forest.',
-    batch: 'BATCH #GIR-412 • Brix 18.8°'
-  },
-  {
-    id: 'hass-avocado-coorg',
-    name: 'Coorg Creamy Hass Avocados',
-    emoji: '🥑',
-    shelf: 'berries',
-    moods: ['workout', 'detox'],
-    origin: 'Coorg, Karnataka',
-    badge: 'Keto Favorite',
-    freshness: 'Harvested < 36h',
-    weight: '4 Pieces (~800g)',
-    price: 599,
+    id: 'coriander',
+    name: 'Poshvik Coriander Powder',
+    subtitle: 'Slow-Roasted Green Dhaniya',
+    emoji: '🌿',
+    theme: 'theme-coriander',
+    moods: ['daily', 'tadka', 'combo'],
+    origin: 'Kota & Ramganj Mandi',
+    badge: 'Aroma-Locked',
+    freshness: 'Cool-Ground < 35°C',
     rating: 4.8,
-    desc: 'Nutty, buttery estate-grown avocados ideal for toast, salads, and post-workout bowls.',
-    batch: 'BATCH #CRG-055 • Shade Grown'
+    desc: 'Emerald-green parrot dhaniya seeds lightly roasted and stone-milled for a sweet, citrusy base in every Indian gravy.',
+    batch: 'BATCH #COR-311 • 100% Pure Seed',
+    packs: [
+      { label: '100g', price: 69 },
+      { label: '200g', price: 129 },
+      { label: '500g', price: 299 }
+    ]
   },
   {
-    id: 'coorg-mandarin',
-    name: 'Coorg Sweet Mandarins',
-    emoji: '🍊',
-    shelf: 'citrus',
-    moods: ['detox', 'kids', 'workout'],
-    origin: 'Kodagu, Karnataka',
-    badge: 'Vitamin C+',
-    freshness: 'Harvested < 24h',
-    weight: '1.5 kg Bag',
-    price: 329,
-    rating: 4.7,
-    desc: 'Easy-peel heritage citrus bursting with tangy-sweet juice and zero artificial dye.',
-    batch: 'BATCH #KOD-211 • Cold-Chain'
-  },
-  {
-    id: 'himachal-peach',
-    name: 'Kullu Orchard Peaches',
-    emoji: '🍑',
-    shelf: 'himalayan',
-    moods: ['smoothie', 'detox'],
-    origin: 'Kullu, Himachal Pradesh',
-    badge: 'Seasonal',
-    freshness: 'Harvested < 36h',
-    weight: '1 kg Tray',
-    price: 449,
-    rating: 4.8,
-    desc: 'Fragrant, tree-ripened stone fruits packed in individual honeycomb sleeves.',
-    batch: 'BATCH #KUL-074 • Tree Ripened'
-  },
-  {
-    id: 'royal-gift-crate',
-    name: 'Poshvik Signature Harvest Crate',
-    emoji: '🎁',
-    shelf: 'gifts',
-    moods: ['gifting'],
-    origin: 'Multi-Orchard Curated',
-    badge: 'Bestseller',
-    freshness: 'Packed Today',
-    weight: '3.5 kg Luxury Box',
-    price: 1899,
+    id: 'starter-trio',
+    name: 'The Essential Kitchen Trio',
+    subtitle: 'Red Chilli + Turmeric + Coriander',
+    emoji: '🫙',
+    theme: 'theme-trio',
+    moods: ['daily', 'tadka', 'immunity', 'combo'],
+    origin: 'All 3 Launch Spices',
+    badge: 'Save 15% Bundle',
+    freshness: 'Zip-Lock Fresh',
     rating: 5.0,
-    desc: 'Handcrafted wooden-look hamper with Alphonso mangoes, Kinnaur apples, berries & kiwis.',
-    batch: 'BATCH #POS-901 • Gift Edition'
-  },
-  {
-    id: 'kashmir-cherry',
-    name: 'Kashmir Mishri Cherries',
-    emoji: '🍒',
-    shelf: 'himalayan',
-    moods: ['gifting', 'kids', 'detox'],
-    origin: 'Shopian, Kashmir',
-    badge: 'Air-Flown',
-    freshness: 'Harvested < 24h',
-    weight: '500g Box',
-    price: 649,
-    rating: 4.9,
-    desc: 'Deep-crimson, glossy Mishri cherries flown fresh from Shopian valley orchards.',
-    batch: 'BATCH #SHP-019 • Air Express'
-  },
-  {
-    id: 'solapur-pomegranate',
-    name: 'Solapur Bhagwa Pomegranates',
-    emoji: '🫐',
-    shelf: 'citrus',
-    moods: ['detox', 'workout'],
-    origin: 'Solapur, Maharashtra',
-    badge: 'Antioxidant',
-    freshness: 'Harvested < 30h',
-    weight: '1.5 kg Pack',
-    price: 379,
-    rating: 4.8,
-    desc: 'Soft-seeded, ruby-red arils packed with natural iron and cold-press sweetness.',
-    batch: 'BATCH #SOL-166 • Grade A'
-  },
-  {
-    id: 'wellness-box',
-    name: 'Daily Immunity & Detox Box',
-    emoji: '🥝',
-    shelf: 'gifts',
-    moods: ['detox', 'workout', 'smoothie'],
-    origin: 'Curated Weekly Box',
-    badge: 'Save 15%',
-    freshness: 'Harvested < 24h',
-    weight: '2.5 kg Assorted',
-    price: 999,
-    rating: 4.9,
-    desc: '7-day supply of kiwis, pomegranates, mandarins, apples, and avocados for clean energy.',
-    batch: 'BATCH #IMM-502 • Weekly Plan'
+    desc: 'Everything your everyday tadka needs—all three Poshvik launch spices packed in airtight, resealable aroma-lock pouches.',
+    batch: 'BATCH #TRIO-01 • Starter Box',
+    packs: [
+      { label: '3 × 100g', price: 199 },
+      { label: '3 × 200g', price: 379 },
+      { label: '3 × 500g', price: 869 }
+    ]
   }
 ];
 
-const SHELVES = [
-  { id: 'all', label: 'All Harvests' },
-  { id: 'mangoes', label: 'GI Mangoes' },
-  { id: 'himalayan', label: 'Himalayan' },
-  { id: 'berries', label: 'Berries & Exotics' },
-  { id: 'citrus', label: 'Citrus & Ruby' },
-  { id: 'gifts', label: 'Gift Crates' }
+const ROADMAP = [
+  {
+    emoji: '🥜',
+    tag: 'Phase 2 • Coming Soon',
+    title: 'Dry Fruits & Nuts',
+    desc: 'Kashmiri Mamra almonds, W240 cashews, walnuts, and Afghani raisins—vacuum-sealed for crunch.'
+  },
+  {
+    emoji: '🌾',
+    tag: 'Phase 2 • Coming Soon',
+    title: 'Chakki Fresh Atta',
+    desc: 'MP Sharbati whole wheat and 7-grain stone-milled flours milled fresh to order.'
+  },
+  {
+    emoji: '🍚',
+    tag: 'Phase 3 • Coming Soon',
+    title: 'Aged Basmati Rice',
+    desc: '2-year aged extra-long grain Himalayan foothills basmati for biryani and everyday meals.'
+  },
+  {
+    emoji: '☕',
+    tag: 'Phase 3 • Coming Soon',
+    title: 'Masala Chai & Blends',
+    desc: 'Assam CTC blended with green cardamom, ginger, and signature Garam & Sabzi Masalas.'
+  }
 ];
 
 const MOODS = [
-  { id: 'all', label: '✨ Everything' },
-  { id: 'smoothie', label: '🥤 Morning Smoothie' },
-  { id: 'workout', label: '⚡ Post-Workout Fuel' },
-  { id: 'kids', label: '🎒 Kids Tiffin' },
-  { id: 'detox', label: '🌿 Detox & Immunity' },
-  { id: 'gifting', label: '🎁 Festive Gifting' }
+  { id: 'all', label: '✨ All Launch Spices' },
+  { id: 'daily', label: '🥘 Everyday Dal & Sabzi' },
+  { id: 'tadka', label: '🔥 Spicy Tadka & Curry' },
+  { id: 'immunity', label: '🥛 Haldi Doodh & Immunity' },
+  { id: 'combo', label: '🎁 Starter Trio Pack' }
 ];
 
 const state = {
-  shelf: 'all',
   mood: 'all',
-  sort: 'featured',
+  selectedPack: {
+    'red-chilli': 1,
+    turmeric: 1,
+    coriander: 1,
+    'starter-trio': 1
+  },
   promoApplied: false,
-  cart: JSON.parse(localStorage.getItem('poshvik_cart') || '[]')
+  cart: JSON.parse(localStorage.getItem('poshvik_spices_cart') || '[]')
 };
 
 const $ = (sel) => document.querySelector(sel);
 
 function saveCart() {
-  localStorage.setItem('poshvik_cart', JSON.stringify(state.cart));
+  localStorage.setItem('poshvik_spices_cart', JSON.stringify(state.cart));
 }
 
 function showToast(msg) {
@@ -218,91 +135,101 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => t.classList.remove('show'), 2400);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-function getFilteredProducts() {
-  let list = PRODUCTS.filter((p) => {
-    const matchShelf = state.shelf === 'all' || p.shelf === state.shelf;
-    const matchMood = state.mood === 'all' || p.moods.includes(state.mood);
-    return matchShelf && matchMood;
-  });
-
-  if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
-  if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
-  if (state.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
-  return list;
-}
-
-function renderFilters() {
+function renderMoods() {
   $('#moodPills').innerHTML = MOODS.map(
     (m) => `<button class="mood-pill ${state.mood === m.id ? 'active' : ''}" data-mood="${m.id}">${m.label}</button>`
-  ).join('');
-
-  $('#shelfTabs').innerHTML = SHELVES.map(
-    (s) => `<button class="shelf-tab ${state.shelf === s.id ? 'active' : ''}" data-shelf="${s.id}">${s.label}</button>`
   ).join('');
 }
 
 function renderProducts() {
-  const list = getFilteredProducts();
-  const grid = $('#productGrid');
-
-  if (!list.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--muted);">
-      No fruits match this combination. <button class="btn-secondary" style="margin-left:10px;padding:8px 16px;" onclick="resetFilters()">Reset Filters</button>
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = list.map((p) => `
-    <article class="p-card">
-      <div class="p-visual" onclick="openQuickView('${p.id}')">
-        <span class="p-badge">${p.badge}</span>
-        <span class="p-emoji">${p.emoji}</span>
-        <span class="p-fresh">${p.freshness}</span>
-      </div>
-      <div class="p-origin">${p.origin} &bull; ★ ${p.rating}</div>
-      <h3 class="p-title" onclick="openQuickView('${p.id}')">${p.name}</h3>
-      <p class="p-desc">${p.desc}</p>
-      <div class="p-bottom">
-        <div>
-          <span class="p-price">₹${p.price}</span>
-          <span class="p-weight">${p.weight}</span>
-        </div>
-        <button class="add-btn" onclick="addToCart('${p.id}')">+ Add</button>
-      </div>
-    </article>
-  `).join('');
+  const list = PRODUCTS.filter((p) => state.mood === 'all' || p.moods.includes(state.mood));
+  $('#productGrid').innerHTML = list
+    .map((p) => {
+      const packIdx = state.selectedPack[p.id] ?? 1;
+      const pack = p.packs[packIdx];
+      return `
+        <article class="p-card">
+          <div class="p-visual ${p.theme}" onclick="openQuickView('${p.id}')">
+            <span class="p-badge">${p.badge}</span>
+            <span class="p-emoji">${p.emoji}</span>
+            <span class="p-fresh">${p.freshness}</span>
+          </div>
+          <div class="p-origin">${p.origin} &bull; ★ ${p.rating}</div>
+          <h3 class="p-title" onclick="openQuickView('${p.id}')">${p.name}</h3>
+          <p class="p-desc">${p.desc}</p>
+          <div class="pack-pills" role="group" aria-label="Select pack weight">
+            ${p.packs
+              .map(
+                (pk, idx) =>
+                  `<button class="pack-pill ${idx === packIdx ? 'active' : ''}" onclick="selectPack('${p.id}', ${idx})">${pk.label}</button>`
+              )
+              .join('')}
+          </div>
+          <div class="p-bottom">
+            <div>
+              <span class="p-price">₹${pack.price}</span>
+              <span class="p-weight">${pack.label} Zip-Lock Pouch</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('${p.id}')">+ Add</button>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
 }
 
-window.resetFilters = function () {
-  state.shelf = 'all';
-  state.mood = 'all';
-  renderFilters();
+function renderRoadmap() {
+  $('#roadmapGrid').innerHTML = ROADMAP.map(
+    (r) => `
+      <article class="rm-card">
+        <div>
+          <span class="rm-tag">${r.tag}</span>
+          <div style="font-size:2.3rem;margin-bottom:10px;">${r.emoji}</div>
+          <h3 style="font-size:1.15rem;margin-bottom:8px;">${r.title}</h3>
+          <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:18px;">${r.desc}</p>
+        </div>
+        <button class="btn-secondary" style="width:100%;justify-content:center;padding:10px 14px;font-size:0.84rem;" onclick="notifyUpcoming('${r.title}')">🔔 Notify on Launch</button>
+      </article>
+    `
+  ).join('');
+}
+
+window.notifyUpcoming = function (title) {
+  showToast(`We'll notify you as soon as ${title} launches!`);
+  document.getElementById('vip').scrollIntoView({ behavior: 'smooth' });
+};
+
+window.selectPack = function (id, idx) {
+  state.selectedPack[id] = idx;
   renderProducts();
 };
 
-window.addToCart = function (id) {
+window.addToCart = function (id, customPackIdx) {
   const prod = PRODUCTS.find((p) => p.id === id);
   if (!prod) return;
-  const existing = state.cart.find((c) => c.id === id);
+  const packIdx = customPackIdx !== undefined ? customPackIdx : (state.selectedPack[id] ?? 1);
+  const pack = prod.packs[packIdx];
+  const key = `${id}__${pack.label}`;
+  const existing = state.cart.find((c) => c.key === key);
   if (existing) {
     existing.qty += 1;
   } else {
-    state.cart.push({ id, qty: 1 });
+    state.cart.push({ key, id, packLabel: pack.label, price: pack.price, qty: 1 });
   }
   saveCart();
   renderCart();
-  showToast(`Added ${prod.name} to your harvest box`);
+  showToast(`Added ${prod.name} (${pack.label}) to your spice box`);
 };
 
-window.updateQty = function (id, delta) {
-  const item = state.cart.find((c) => c.id === id);
+window.updateQty = function (key, delta) {
+  const item = state.cart.find((c) => c.key === key);
   if (!item) return;
   item.qty += delta;
   if (item.qty <= 0) {
-    state.cart = state.cart.filter((c) => c.id !== id);
+    state.cart = state.cart.filter((c) => c.key !== key);
   }
   saveCart();
   renderCart();
@@ -312,43 +239,41 @@ function renderCart() {
   const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
   $('#cartCount').textContent = count;
 
-  const subtotal = state.cart.reduce((sum, i) => {
-    const p = PRODUCTS.find((x) => x.id === i.id);
-    return sum + (p ? p.price * i.qty : 0);
-  }, 0);
-
-  const freeThreshold = 799;
+  const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const freeThreshold = 499;
   const pct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
   $('#shipFill').style.width = `${pct}%`;
   $('#shipText').innerHTML =
     subtotal >= freeThreshold
-      ? `🎉 <strong>Free Cold-Chain Express Shipping</strong> unlocked!`
+      ? `🎉 <strong>Free Express Shipping</strong> unlocked!`
       : `Add <strong>₹${freeThreshold - subtotal}</strong> more for Free Express Shipping`;
 
   const body = $('#cartItems');
   if (!state.cart.length) {
     body.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--muted);">
-      <div style="font-size:2.6rem;margin-bottom:10px;">🧺</div>
-      Your harvest basket is empty.<br/>Pick some orchard-fresh fruits!
+      <div style="font-size:2.6rem;margin-bottom:10px;">🌶️</div>
+      Your spice box is empty.<br/>Pick Red Chilli, Turmeric, or Coriander!
     </div>`;
   } else {
-    body.innerHTML = state.cart.map((item) => {
-      const p = PRODUCTS.find((x) => x.id === item.id);
-      if (!p) return '';
-      return `<div class="cart-item">
-        <div class="ci-emoji">${p.emoji}</div>
-        <div class="ci-info">
-          <div style="font-weight:700;font-size:0.95rem;">${p.name}</div>
-          <div style="font-size:0.78rem;color:var(--muted);">${p.weight} &bull; ₹${p.price}</div>
-          <div class="ci-qty">
-            <button onclick="updateQty('${p.id}', -1)" aria-label="Decrease">−</button>
-            <span class="mono" style="font-size:0.85rem;">${item.qty}</span>
-            <button onclick="updateQty('${p.id}', 1)" aria-label="Increase">+</button>
+    body.innerHTML = state.cart
+      .map((item) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        if (!p) return '';
+        return `<div class="cart-item">
+          <div class="ci-emoji">${p.emoji}</div>
+          <div class="ci-info">
+            <div style="font-weight:700;font-size:0.95rem;">${p.name}</div>
+            <div style="font-size:0.78rem;color:var(--muted);">${item.packLabel} &bull; ₹${item.price}</div>
+            <div class="ci-qty">
+              <button onclick="updateQty('${item.key}', -1)" aria-label="Decrease">−</button>
+              <span class="mono" style="font-size:0.85rem;">${item.qty}</span>
+              <button onclick="updateQty('${item.key}', 1)" aria-label="Increase">+</button>
+            </div>
           </div>
-        </div>
-        <div style="font-weight:700;">₹${p.price * item.qty}</div>
-      </div>`;
-    }).join('');
+          <div style="font-weight:700;">₹${item.price * item.qty}</div>
+        </div>`;
+      })
+      .join('');
   }
 
   const discount = state.promoApplied ? Math.round(subtotal * 0.15) : 0;
@@ -360,20 +285,22 @@ function renderCart() {
 window.openQuickView = function (id) {
   const p = PRODUCTS.find((x) => x.id === id);
   if (!p) return;
+  const packIdx = state.selectedPack[p.id] ?? 1;
+  const pack = p.packs[packIdx];
   $('#qvContent').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
       <span class="p-badge" style="position:static;">${p.badge} &bull; ${p.freshness}</span>
       <button class="close-btn" onclick="closeModals()">✕</button>
     </div>
-    <div style="text-align:center;padding:24px 0 16px;">
-      <div style="font-size:4.5rem;line-height:1;margin-bottom:12px;">${p.emoji}</div>
+    <div style="text-align:center;padding:24px 0 10px;">
+      <div style="font-size:4.2rem;line-height:1;margin-bottom:12px;">${p.emoji}</div>
       <div class="mono" style="font-size:0.74rem;color:var(--muted);">${p.batch}</div>
       <h2 style="font-size:1.6rem;margin:6px 0;">${p.name}</h2>
       <p style="color:var(--ink-soft);font-size:0.95rem;max-width:440px;margin:0 auto 14px;">${p.desc}</p>
-      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:20px;">Origin: <strong>${p.origin}</strong> &bull; Pack: <strong>${p.weight}</strong></div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:18px;">Origin: <strong>${p.origin}</strong> &bull; Selected Pack: <strong>${pack.label}</strong></div>
       <div style="display:flex;justify-content:center;align-items:center;gap:16px;">
-        <span style="font-size:1.5rem;font-weight:700;">₹${p.price}</span>
-        <button class="btn-primary" onclick="addToCart('${p.id}'); closeModals();">Add to Harvest Box</button>
+        <span style="font-size:1.5rem;font-weight:700;">₹${pack.price}</span>
+        <button class="btn-primary" onclick="addToCart('${p.id}', ${packIdx}); closeModals();">Add to Spice Box</button>
       </div>
     </div>
   `;
@@ -393,9 +320,9 @@ function renderSearchResults(q) {
   const matches = PRODUCTS.filter(
     (p) =>
       p.name.toLowerCase().includes(query) ||
-      p.origin.toLowerCase().includes(query) ||
-      p.shelf.toLowerCase().includes(query)
-  ).slice(0, 6);
+      p.subtitle.toLowerCase().includes(query) ||
+      p.origin.toLowerCase().includes(query)
+  );
 
   $('#searchResults').innerHTML = matches.length
     ? matches
@@ -405,14 +332,14 @@ function renderSearchResults(q) {
               <span style="font-size:1.5rem;">${p.emoji}</span>
               <div>
                 <div style="font-weight:600;font-size:0.92rem;">${p.name}</div>
-                <div style="font-size:0.75rem;color:var(--muted);">${p.origin}</div>
+                <div style="font-size:0.75rem;color:var(--muted);">${p.subtitle} &bull; ${p.origin}</div>
               </div>
             </div>
-            <span class="mono" style="font-weight:600;">₹${p.price}</span>
+            <span class="mono" style="font-weight:600;">From ₹${p.packs[0].price}</span>
           </div>`
         )
         .join('')
-    : `<div style="padding:16px;text-align:center;color:var(--muted);">No fruits found for "${q}"</div>`;
+    : `<div style="padding:16px;text-align:center;color:var(--muted);">No spices found for "${q}" — Dry Fruits, Atta, Rice &amp; Chai coming soon!</div>`;
 }
 
 window.closeModals = function () {
@@ -422,16 +349,16 @@ window.closeModals = function () {
   $('#quickViewModal').classList.remove('open');
 };
 
-function spinOrchardPicker() {
+function spinMasalaPicker() {
   const btn = $('#spinBtn');
   btn.disabled = true;
-  btn.textContent = 'Picking from orchard...';
+  btn.textContent = 'Grinding fresh pick...';
   let ticks = 0;
   const iv = setInterval(() => {
     const rand = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
     $('#pickerEmoji').textContent = rand.emoji;
     $('#pickerTitle').textContent = rand.name;
-    $('#pickerMeta').textContent = `${rand.origin} • ₹${rand.price}`;
+    $('#pickerMeta').textContent = `${rand.origin} • From ₹${rand.packs[0].price}`;
     $('#pickerAdd').dataset.id = rand.id;
     ticks++;
     if (ticks > 8) {
@@ -443,28 +370,16 @@ function spinOrchardPicker() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderFilters();
+  renderMoods();
   renderProducts();
+  renderRoadmap();
   renderCart();
 
   $('#moodPills').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-mood]');
     if (!btn) return;
     state.mood = btn.dataset.mood;
-    renderFilters();
-    renderProducts();
-  });
-
-  $('#shelfTabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-shelf]');
-    if (!btn) return;
-    state.shelf = btn.dataset.shelf;
-    renderFilters();
-    renderProducts();
-  });
-
-  $('#sortSelect').addEventListener('change', (e) => {
-    state.sort = e.target.value;
+    renderMoods();
     renderProducts();
   });
 
@@ -498,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('#checkoutBtn').addEventListener('click', () => {
     if (!state.cart.length) {
-      showToast('Add at least one fruit box first!');
+      showToast('Add a spice pack first!');
       return;
     }
     state.cart = [];
@@ -506,10 +421,10 @@ document.addEventListener('DOMContentLoaded', () => {
     saveCart();
     renderCart();
     closeModals();
-    showToast('Pre-order request received! Launching soon on poshvik.com');
+    showToast('Pre-order request received! We will confirm dispatch soon.');
   });
 
-  $('#spinBtn').addEventListener('click', spinOrchardPicker);
+  $('#spinBtn').addEventListener('click', spinMasalaPicker);
   $('#pickerAdd').addEventListener('click', (e) => {
     const id = e.currentTarget.dataset.id || PRODUCTS[0].id;
     addToCart(id);
@@ -519,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const email = $('#nlEmail').value.trim();
     if (!email) return;
-    $('#nlMsg').textContent = `Welcome to Poshvik VIP Harvest, ${email}! Check code POSHVIK15 in your cart.`;
+    $('#nlMsg').textContent = `Welcome to Poshvik Spice Club, ${email}! Use POSHVIK15 for 15% off.`;
     $('#nlEmail').value = '';
   });
 });
