@@ -1,16 +1,15 @@
 const PRODUCTS = [
   {
     id: 'red-chilli',
-    name: 'Poshvik Red Chilli Powder',
+    name: 'Pure Red Chilli Powder',
     subtitle: 'Kashmiri & Guntur Lal Mirch',
-    emoji: '🌶️',
-    theme: 'theme-chili',
+    image: './assets/spice-chilli.jpg',
     moods: ['tadka', 'daily', 'combo'],
     origin: 'Guntur & Byadgi',
-    badge: 'No Artificial Dye',
+    badge: 'Zero Artificial Dye',
     freshness: 'Cool-Ground < 35°C',
     rating: 4.9,
-    desc: 'Vibrant natural crimson colour with balanced heat and smoky aroma—stemless whole chillies ground cold to lock volatile oils.',
+    desc: 'Deep crimson hue with balanced heat and smoky aroma—stemless whole chillies ground cold to lock volatile oils.',
     batch: 'BATCH #CHI-104 • Zero Sudan Dye',
     packs: [
       { label: '100g', price: 89 },
@@ -20,16 +19,15 @@ const PRODUCTS = [
   },
   {
     id: 'turmeric',
-    name: 'Poshvik Turmeric Powder',
-    subtitle: 'Single-Origin Salem Haldi',
-    emoji: '✨',
-    theme: 'theme-turmeric',
+    name: 'Salem Turmeric Powder',
+    subtitle: 'Single-Origin Heirloom Haldi',
+    image: './assets/spice-turmeric.jpg',
     moods: ['daily', 'immunity', 'combo'],
     origin: 'Salem & Erode, TN',
     badge: '3.5%+ Curcumin',
     freshness: 'Cool-Ground < 35°C',
     rating: 4.9,
-    desc: 'Deep golden, high-curcumin heirloom haldi fingers—earthy, aromatic, and 100% free from lead chromate or starch fillers.',
+    desc: 'Vibrant golden haldi fingers rich in natural curcumin—earthy, aromatic, and 100% free from starch fillers.',
     batch: 'BATCH #TUR-208 • Lab Certified 3.6%',
     packs: [
       { label: '100g', price: 79 },
@@ -39,16 +37,15 @@ const PRODUCTS = [
   },
   {
     id: 'coriander',
-    name: 'Poshvik Coriander Powder',
-    subtitle: 'Slow-Roasted Green Dhaniya',
-    emoji: '🌿',
-    theme: 'theme-coriander',
+    name: 'Roasted Coriander Powder',
+    subtitle: 'Stone-Milled Green Dhaniya',
+    image: './assets/spice-coriander.jpg',
     moods: ['daily', 'tadka', 'combo'],
     origin: 'Kota & Ramganj Mandi',
     badge: 'Aroma-Locked',
     freshness: 'Cool-Ground < 35°C',
     rating: 4.8,
-    desc: 'Emerald-green parrot dhaniya seeds lightly roasted and stone-milled for a sweet, citrusy base in every Indian gravy.',
+    desc: 'Emerald-green parrot dhaniya seeds lightly roasted and cold-milled for a sweet, citrusy base in every gravy.',
     batch: 'BATCH #COR-311 • 100% Pure Seed',
     packs: [
       { label: '100g', price: 69 },
@@ -60,14 +57,14 @@ const PRODUCTS = [
     id: 'starter-trio',
     name: 'The Essential Kitchen Trio',
     subtitle: 'Red Chilli + Turmeric + Coriander',
-    emoji: '🫙',
-    theme: 'theme-trio',
+    image: './assets/spice-turmeric.jpg',
+    isTrio: true,
     moods: ['daily', 'tadka', 'immunity', 'combo'],
     origin: 'All 3 Launch Spices',
     badge: 'Save 15% Bundle',
     freshness: 'Zip-Lock Fresh',
     rating: 5.0,
-    desc: 'Everything your everyday tadka needs—all three Poshvik launch spices packed in airtight, resealable aroma-lock pouches.',
+    desc: 'Every essential spice for your everyday tadka—all three Poshvik launch spices packed in airtight aroma-lock pouches.',
     batch: 'BATCH #TRIO-01 • Starter Box',
     packs: [
       { label: '3 × 100g', price: 199 },
@@ -79,37 +76,37 @@ const PRODUCTS = [
 
 const ROADMAP = [
   {
-    emoji: '🥜',
-    tag: 'Phase 2 • Coming Soon',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c4 0 7 3.5 7 8.5S15.5 21 12 21s-7-4.5-7-9.5S8 3 12 3z"/><path d="M12 3c0 5-2 9-2 18"/></svg>`,
+    tag: 'Phase 2',
     title: 'Dry Fruits & Nuts',
     desc: 'Kashmiri Mamra almonds, W240 cashews, walnuts, and Afghani raisins—vacuum-sealed for crunch.'
   },
   {
-    emoji: '🌾',
-    tag: 'Phase 2 • Coming Soon',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M7 7l5-5 5 5M7 13l5-5 5 5M7 19l5-5 5 5"/></svg>`,
+    tag: 'Phase 2',
     title: 'Chakki Fresh Atta',
     desc: 'MP Sharbati whole wheat and 7-grain stone-milled flours milled fresh to order.'
   },
   {
-    emoji: '🍚',
-    tag: 'Phase 3 • Coming Soon',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M7 12c0-2 2-4 5-4s5 2 5 4"/></svg>`,
+    tag: 'Phase 3',
     title: 'Aged Basmati Rice',
     desc: '2-year aged extra-long grain Himalayan foothills basmati for biryani and everyday meals.'
   },
   {
-    emoji: '☕',
-    tag: 'Phase 3 • Coming Soon',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+    tag: 'Phase 3',
     title: 'Masala Chai & Blends',
     desc: 'Assam CTC blended with green cardamom, ginger, and signature Garam & Sabzi Masalas.'
   }
 ];
 
 const MOODS = [
-  { id: 'all', label: '✨ All Launch Spices' },
-  { id: 'daily', label: '🥘 Everyday Dal & Sabzi' },
-  { id: 'tadka', label: '🔥 Spicy Tadka & Curry' },
-  { id: 'immunity', label: '🥛 Haldi Doodh & Immunity' },
-  { id: 'combo', label: '🎁 Starter Trio Pack' }
+  { id: 'all', label: 'All Launch Spices' },
+  { id: 'daily', label: 'Everyday Dal & Sabzi' },
+  { id: 'tadka', label: 'Spicy Tadka & Curry' },
+  { id: 'immunity', label: 'Haldi Doodh & Wellness' },
+  { id: 'combo', label: 'Starter Trio Pack' }
 ];
 
 const state = {
@@ -150,30 +147,39 @@ function renderProducts() {
     .map((p) => {
       const packIdx = state.selectedPack[p.id] ?? 1;
       const pack = p.packs[packIdx];
+      const mediaHtml = p.isTrio
+        ? `<div class="p-trio-grid">
+            <img src="./assets/spice-chilli.jpg" alt="Red Chilli" />
+            <img src="./assets/spice-turmeric.jpg" alt="Turmeric" />
+            <img src="./assets/spice-coriander.jpg" alt="Coriander" />
+          </div>`
+        : `<img src="${p.image}" alt="${p.name}" loading="lazy" />`;
+
       return `
         <article class="p-card">
-          <div class="p-visual ${p.theme}" onclick="openQuickView('${p.id}')">
+          <div class="p-media" onclick="openQuickView('${p.id}')">
+            ${mediaHtml}
             <span class="p-badge">${p.badge}</span>
-            <span class="p-emoji">${p.emoji}</span>
-            <span class="p-fresh">${p.freshness}</span>
           </div>
-          <div class="p-origin">${p.origin} &bull; ★ ${p.rating}</div>
-          <h3 class="p-title" onclick="openQuickView('${p.id}')">${p.name}</h3>
-          <p class="p-desc">${p.desc}</p>
-          <div class="pack-pills" role="group" aria-label="Select pack weight">
-            ${p.packs
-              .map(
-                (pk, idx) =>
-                  `<button class="pack-pill ${idx === packIdx ? 'active' : ''}" onclick="selectPack('${p.id}', ${idx})">${pk.label}</button>`
-              )
-              .join('')}
-          </div>
-          <div class="p-bottom">
-            <div>
-              <span class="p-price">₹${pack.price}</span>
-              <span class="p-weight">${pack.label} Zip-Lock Pouch</span>
+          <div class="p-body">
+            <div class="p-origin">${p.origin} &bull; ★ ${p.rating}</div>
+            <h3 class="p-title" onclick="openQuickView('${p.id}')">${p.name}</h3>
+            <p class="p-desc">${p.desc}</p>
+            <div class="pack-pills" role="group" aria-label="Select pack weight">
+              ${p.packs
+                .map(
+                  (pk, idx) =>
+                    `<button class="pack-pill ${idx === packIdx ? 'active' : ''}" onclick="selectPack('${p.id}', ${idx})">${pk.label}</button>`
+                )
+                .join('')}
             </div>
-            <button class="add-btn" onclick="addToCart('${p.id}')">+ Add</button>
+            <div class="p-bottom">
+              <div>
+                <span class="p-price">₹${pack.price}</span>
+                <span class="p-weight">${pack.label} Aroma-Lock Pouch</span>
+              </div>
+              <button class="add-btn" onclick="addToCart('${p.id}')">+ Add</button>
+            </div>
           </div>
         </article>
       `;
@@ -186,19 +192,21 @@ function renderRoadmap() {
     (r) => `
       <article class="rm-card">
         <div>
-          <span class="rm-tag">${r.tag}</span>
-          <div style="font-size:2.3rem;margin-bottom:10px;">${r.emoji}</div>
-          <h3 style="font-size:1.15rem;margin-bottom:8px;">${r.title}</h3>
-          <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:18px;">${r.desc}</p>
+          <div class="rm-top">
+            <div class="rm-icon">${r.icon}</div>
+            <span class="rm-tag">${r.tag}</span>
+          </div>
+          <h3>${r.title}</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:18px;">${r.desc}</p>
         </div>
-        <button class="btn-secondary" style="width:100%;justify-content:center;padding:10px 14px;font-size:0.84rem;" onclick="notifyUpcoming('${r.title}')">🔔 Notify on Launch</button>
+        <button class="btn-secondary" style="width:100%;justify-content:center;padding:9px 14px;font-size:0.82rem;" onclick="notifyUpcoming('${r.title}')">Notify on Launch</button>
       </article>
     `
   ).join('');
 }
 
 window.notifyUpcoming = function (title) {
-  showToast(`We'll notify you as soon as ${title} launches!`);
+  showToast(`We will notify you as soon as ${title} launches.`);
   document.getElementById('vip').scrollIntoView({ behavior: 'smooth' });
 };
 
@@ -245,14 +253,13 @@ function renderCart() {
   $('#shipFill').style.width = `${pct}%`;
   $('#shipText').innerHTML =
     subtotal >= freeThreshold
-      ? `🎉 <strong>Free Express Shipping</strong> unlocked!`
-      : `Add <strong>₹${freeThreshold - subtotal}</strong> more for Free Express Shipping`;
+      ? `<strong>Free Express Shipping</strong> unlocked.`
+      : `Add <strong>₹${freeThreshold - subtotal}</strong> more for Free Express Shipping.`;
 
   const body = $('#cartItems');
   if (!state.cart.length) {
-    body.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--muted);">
-      <div style="font-size:2.6rem;margin-bottom:10px;">🌶️</div>
-      Your spice box is empty.<br/>Pick Red Chilli, Turmeric, or Coriander!
+    body.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--ink-subtle);font-size:0.9rem;">
+      Your spice box is empty.<br/>Select Red Chilli, Turmeric, or Coriander to begin.
     </div>`;
   } else {
     body.innerHTML = state.cart
@@ -260,13 +267,13 @@ function renderCart() {
         const p = PRODUCTS.find((x) => x.id === item.id);
         if (!p) return '';
         return `<div class="cart-item">
-          <div class="ci-emoji">${p.emoji}</div>
+          <img class="ci-thumb" src="${p.image}" alt="${p.name}" />
           <div class="ci-info">
-            <div style="font-weight:700;font-size:0.95rem;">${p.name}</div>
-            <div style="font-size:0.78rem;color:var(--muted);">${item.packLabel} &bull; ₹${item.price}</div>
+            <div style="font-weight:700;font-size:0.92rem;">${p.name}</div>
+            <div style="font-size:0.76rem;color:var(--ink-subtle);">${item.packLabel} &bull; ₹${item.price}</div>
             <div class="ci-qty">
               <button onclick="updateQty('${item.key}', -1)" aria-label="Decrease">−</button>
-              <span class="mono" style="font-size:0.85rem;">${item.qty}</span>
+              <span class="mono" style="font-size:0.82rem;">${item.qty}</span>
               <button onclick="updateQty('${item.key}', 1)" aria-label="Increase">+</button>
             </div>
           </div>
@@ -279,7 +286,7 @@ function renderCart() {
   const discount = state.promoApplied ? Math.round(subtotal * 0.15) : 0;
   const total = Math.max(0, subtotal - discount);
   $('#cartSubtotal').textContent = `₹${total}`;
-  $('#promoNote').textContent = state.promoApplied ? `POSHVIK15 applied (-₹${discount})` : 'Try code: POSHVIK15 for 15% off';
+  $('#promoNote').textContent = state.promoApplied ? `POSHVIK15 applied (-₹${discount})` : 'Use code POSHVIK15 for 15% off';
 }
 
 window.openQuickView = function (id) {
@@ -288,18 +295,17 @@ window.openQuickView = function (id) {
   const packIdx = state.selectedPack[p.id] ?? 1;
   const pack = p.packs[packIdx];
   $('#qvContent').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
-      <span class="p-badge" style="position:static;">${p.badge} &bull; ${p.freshness}</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+      <span class="mono" style="font-size:0.72rem;color:var(--gold);">${p.batch}</span>
       <button class="close-btn" onclick="closeModals()">✕</button>
     </div>
-    <div style="text-align:center;padding:24px 0 10px;">
-      <div style="font-size:4.2rem;line-height:1;margin-bottom:12px;">${p.emoji}</div>
-      <div class="mono" style="font-size:0.74rem;color:var(--muted);">${p.batch}</div>
-      <h2 style="font-size:1.6rem;margin:6px 0;">${p.name}</h2>
-      <p style="color:var(--ink-soft);font-size:0.95rem;max-width:440px;margin:0 auto 14px;">${p.desc}</p>
-      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:18px;">Origin: <strong>${p.origin}</strong> &bull; Selected Pack: <strong>${pack.label}</strong></div>
+    <div style="text-align:center;">
+      <img src="${p.image}" alt="${p.name}" style="width:100%;height:200px;object-fit:cover;border-radius:14px;margin-bottom:16px;" />
+      <h2 style="font-family:var(--font-serif);font-size:1.75rem;color:var(--emerald-dark);margin-bottom:6px;">${p.name}</h2>
+      <p style="color:var(--ink-muted);font-size:0.9rem;max-width:440px;margin:0 auto 14px;">${p.desc}</p>
+      <div class="mono" style="font-size:0.76rem;color:var(--ink-subtle);margin-bottom:18px;">ORIGIN: ${p.origin.toUpperCase()} &bull; PACK: ${pack.label}</div>
       <div style="display:flex;justify-content:center;align-items:center;gap:16px;">
-        <span style="font-size:1.5rem;font-weight:700;">₹${pack.price}</span>
+        <span style="font-size:1.4rem;font-weight:700;">₹${pack.price}</span>
         <button class="btn-primary" onclick="addToCart('${p.id}', ${packIdx}); closeModals();">Add to Spice Box</button>
       </div>
     </div>
@@ -329,17 +335,17 @@ function renderSearchResults(q) {
         .map(
           (p) => `<div class="sr-item" onclick="closeModals(); openQuickView('${p.id}')">
             <div style="display:flex;align-items:center;gap:12px;">
-              <span style="font-size:1.5rem;">${p.emoji}</span>
+              <img src="${p.image}" alt="${p.name}" style="width:42px;height:42px;border-radius:8px;object-fit:cover;" />
               <div>
-                <div style="font-weight:600;font-size:0.92rem;">${p.name}</div>
-                <div style="font-size:0.75rem;color:var(--muted);">${p.subtitle} &bull; ${p.origin}</div>
+                <div style="font-weight:600;font-size:0.9rem;">${p.name}</div>
+                <div style="font-size:0.74rem;color:var(--ink-subtle);">${p.subtitle} &bull; ${p.origin}</div>
               </div>
             </div>
-            <span class="mono" style="font-weight:600;">From ₹${p.packs[0].price}</span>
+            <span class="mono" style="font-weight:600;font-size:0.84rem;">From ₹${p.packs[0].price}</span>
           </div>`
         )
         .join('')
-    : `<div style="padding:16px;text-align:center;color:var(--muted);">No spices found for "${q}" — Dry Fruits, Atta, Rice &amp; Chai coming soon!</div>`;
+    : `<div style="padding:16px;text-align:center;color:var(--ink-subtle);font-size:0.86rem;">No spices found for "${q}" — Dry Fruits, Atta, Rice &amp; Chai coming soon.</div>`;
 }
 
 window.closeModals = function () {
@@ -352,11 +358,11 @@ window.closeModals = function () {
 function spinMasalaPicker() {
   const btn = $('#spinBtn');
   btn.disabled = true;
-  btn.textContent = 'Grinding fresh pick...';
+  btn.textContent = 'Selecting batch...';
   let ticks = 0;
   const iv = setInterval(() => {
     const rand = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
-    $('#pickerEmoji').textContent = rand.emoji;
+    $('#pickerThumb').src = rand.image;
     $('#pickerTitle').textContent = rand.name;
     $('#pickerMeta').textContent = `${rand.origin} • From ₹${rand.packs[0].price}`;
     $('#pickerAdd').dataset.id = rand.id;
@@ -364,7 +370,7 @@ function spinMasalaPicker() {
     if (ticks > 8) {
       clearInterval(iv);
       btn.disabled = false;
-      btn.textContent = '🎲 Spin Again';
+      btn.textContent = 'Recommend Another';
     }
   }, 85);
 }
@@ -405,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (code === 'POSHVIK15') {
       state.promoApplied = true;
       renderCart();
-      showToast('POSHVIK15 applied: 15% off!');
+      showToast('POSHVIK15 applied: 15% off.');
     } else {
       showToast('Invalid code. Try POSHVIK15');
     }
@@ -413,7 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('#checkoutBtn').addEventListener('click', () => {
     if (!state.cart.length) {
-      showToast('Add a spice pack first!');
+      showToast('Add a spice pack first.');
       return;
     }
     state.cart = [];
@@ -421,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
     saveCart();
     renderCart();
     closeModals();
-    showToast('Pre-order request received! We will confirm dispatch soon.');
+    showToast('Pre-order request received. Dispatch details will follow.');
   });
 
   $('#spinBtn').addEventListener('click', spinMasalaPicker);
@@ -434,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const email = $('#nlEmail').value.trim();
     if (!email) return;
-    $('#nlMsg').textContent = `Welcome to Poshvik Spice Club, ${email}! Use POSHVIK15 for 15% off.`;
+    $('#nlMsg').textContent = `Welcome to Poshvik Spice Club, ${email}. Use POSHVIK15 for 15% off.`;
     $('#nlEmail').value = '';
   });
 });
