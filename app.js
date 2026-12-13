@@ -23,10 +23,10 @@ const HERO_SLIDES = [
 ];
 
 const FLAVOURS = [
-  { title: 'Red Chilli', color: '#f9d8d5', img: './assets/spice-chilli.jpg', target: 'red-chilli' },
-  { title: 'Turmeric Powder', color: '#fef0b3', img: './assets/spice-turmeric.jpg', target: 'turmeric' },
-  { title: 'Coriander Powder', color: '#d4f5df', img: './assets/spice-coriander.jpg', target: 'coriander' },
-  { title: 'Kitchen Trio', color: '#fde3c8', img: './assets/spice-turmeric.jpg', target: 'starter-trio' },
+  { title: 'Red Chilli', color: '#f9d8d5', img: './assets/spice-chilli.jpg?v=2', target: 'red-chilli' },
+  { title: 'Turmeric Powder', color: '#fef0b3', img: './assets/spice-turmeric.jpg?v=2', target: 'turmeric' },
+  { title: 'Coriander Powder', color: '#d4f5df', img: './assets/spice-coriander.jpg?v=2', target: 'coriander' },
+  { title: 'Kitchen Trio', color: '#fde3c8', img: './assets/spice-turmeric.jpg?v=2', target: 'starter-trio' },
   { title: 'Dry Fruits (Soon)', color: '#e9defa', img: './assets/poshvik-mandala.jpg', target: null },
   { title: 'Atta & Chai (Soon)', color: '#d9ecff', img: './assets/poshvik-mandala.jpg', target: null }
 ];
@@ -36,7 +36,7 @@ const PRODUCTS = [
     id: 'red-chilli',
     name: 'Red Chilli Powder',
     meta: 'GUNTUR & BYADGI • ★ 4.9 (1,248)',
-    image: './assets/spice-chilli.jpg',
+    image: './assets/spice-chilli.jpg?v=2',
     packs: [
       { label: '100g', price: 60 },
       { label: '200g', price: 120 },
@@ -50,7 +50,7 @@ const PRODUCTS = [
     name: 'Essential Kitchen Trio',
     featured: true,
     meta: 'CHILLI + HALDI + DHANIYA • ★ 5.0 (2,140)',
-    image: './assets/spice-turmeric.jpg',
+    image: './assets/spice-turmeric.jpg?v=2',
     packs: [
       { label: '3×100g', price: 180 },
       { label: '3×200g', price: 360 },
@@ -63,7 +63,7 @@ const PRODUCTS = [
     id: 'turmeric',
     name: 'Salem Turmeric Powder',
     meta: '3.5%+ CURCUMIN • ★ 4.9 (1,580)',
-    image: './assets/spice-turmeric.jpg',
+    image: './assets/spice-turmeric.jpg?v=2',
     packs: [
       { label: '100g', price: 60 },
       { label: '200g', price: 120 },
@@ -76,7 +76,7 @@ const PRODUCTS = [
     id: 'coriander',
     name: 'Roasted Coriander',
     meta: 'KOTA DHANIYA • ★ 4.8 (942)',
-    image: './assets/spice-coriander.jpg',
+    image: './assets/spice-coriander.jpg?v=2',
     packs: [
       { label: '100g', price: 60 },
       { label: '200g', price: 120 },
@@ -96,11 +96,11 @@ const ACCORDION_STEPS = [
 ];
 
 const DISHES = [
-  { name: 'Dal Tadka', tag: 'BOLD & AROMATIC', img: './assets/spice-chilli.jpg', id: 'red-chilli' },
-  { name: 'Haldi Doodh', tag: 'WARM & HEALING', img: './assets/spice-turmeric.jpg', id: 'turmeric' },
-  { name: 'Aloo Gobhi', tag: 'HEARTY & HOMELY', img: './assets/spice-coriander.jpg', id: 'coriander' },
-  { name: 'Paneer Curry', tag: 'RICH & VIBRANT', img: './assets/spice-chilli.jpg', id: 'starter-trio' },
-  { name: 'Rajma Chawal', tag: 'COMFORTING CLASSIC', img: './assets/spice-turmeric.jpg', id: 'starter-trio' }
+  { name: 'Dal Tadka', tag: 'BOLD & AROMATIC', img: './assets/spice-chilli.jpg?v=2', id: 'red-chilli' },
+  { name: 'Haldi Doodh', tag: 'WARM & HEALING', img: './assets/spice-turmeric.jpg?v=2', id: 'turmeric' },
+  { name: 'Aloo Gobhi', tag: 'HEARTY & HOMELY', img: './assets/spice-coriander.jpg?v=2', id: 'coriander' },
+  { name: 'Paneer Curry', tag: 'RICH & VIBRANT', img: './assets/spice-chilli.jpg?v=2', id: 'starter-trio' },
+  { name: 'Rajma Chawal', tag: 'COMFORTING CLASSIC', img: './assets/spice-turmeric.jpg?v=2', id: 'starter-trio' }
 ];
 
 const LESSONS = [
