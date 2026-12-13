@@ -1,449 +1,342 @@
 const HERO_SLIDES = [
   {
     theme: 'slide-mint',
-    kicker: 'POSHVIK LAUNCH • ₹600 / KG FLAT RATE',
-    headline: 'Cook it.<br/>Spice it.<br/>Love every bite.',
-    sub: 'Pure, cool-ground Red Chilli, Salem Turmeric & Roasted Coriander. Zero fillers, zero colour — just real Indian flavour.'
+    eyebrow: 'POSHVIK LAUNCH • FLAT ₹600 / KG',
+    headline: 'Cook it.<br/>Plate it.<br/>Celebrate it.',
+    sub: 'Pure Red Chilli, Salem Turmeric & Roasted Coriander. Cool-ground below 35°C, zip-lock sealed.',
+    cta: 'Explore Spices →'
   },
   {
     theme: 'slide-pink',
-    kicker: '• स्वाद भी, पोषण भी •',
-    headline: 'Vibrant colour.<br/>Bold aroma.<br/>Zero shortcuts.',
-    sub: 'Ground below 35°C in small batches and sealed in zip-lock pouches so nothing ever goes stale.'
+    eyebrow: '• स्वाद भी, पोषण भी •',
+    headline: 'Pure spices.<br/>Zero fillers.<br/>Every kitchen.',
+    sub: 'Single-origin Indian spices ground cold to lock natural colour, essential oils & bold tadka aroma.',
+    cta: 'Shop Bestsellers →'
   },
   {
-    theme: 'slide-tangerine',
-    kicker: 'PHASE 1 TRIO • LAUNCHING NOW',
-    headline: 'Three spices.<br/>Every tadka.<br/>₹600 per kg.',
-    sub: 'Start with our pure Lal Mirch, Haldi & Dhaniya today — Dry Fruits, Chakki Atta, Rice & Masala Chai coming soon.'
+    theme: 'slide-orange',
+    eyebrow: 'PHASE 1 TRIO • ₹600 / KG',
+    headline: 'Chilli, Haldi<br/>& Dhaniya.<br/>Nothing else.',
+    sub: 'Launching with the 3 pillars of every Indian kitchen — Dry Fruits, Chakki Atta, Rice & Chai coming soon.',
+    cta: 'Grab Trio Deal →'
   }
+];
+
+const FLAVOURS = [
+  { title: 'Red Chilli', color: '#f9d8d5', img: './assets/spice-chilli.jpg', target: 'red-chilli' },
+  { title: 'Turmeric Powder', color: '#fef0b3', img: './assets/spice-turmeric.jpg', target: 'turmeric' },
+  { title: 'Coriander Powder', color: '#d4f5df', img: './assets/spice-coriander.jpg', target: 'coriander' },
+  { title: 'Kitchen Trio', color: '#fde3c8', img: './assets/spice-turmeric.jpg', target: 'starter-trio' },
+  { title: 'Dry Fruits (Soon)', color: '#e9defa', img: './assets/poshvik-mandala.jpg', target: null },
+  { title: 'Atta & Chai (Soon)', color: '#d9ecff', img: './assets/poshvik-mandala.jpg', target: null }
 ];
 
 const PRODUCTS = [
   {
     id: 'red-chilli',
     name: 'Red Chilli Powder',
-    subtitle: 'Kashmiri & Guntur Lal Mirch',
+    meta: 'GUNTUR & BYADGI • ★ 4.9 (1,248)',
     image: './assets/spice-chilli.jpg',
-    moods: ['tadka', 'daily', 'combo'],
-    origin: 'Guntur & Byadgi',
-    badge: '₹600 / kg',
-    desc: 'Vibrant crimson hue with balanced heat and smoky aroma—stemless whole chillies cool-ground with zero artificial dye.',
-    batch: 'BATCH #CHI-104 • Rate: ₹600/kg',
     packs: [
       { label: '100g', price: 60 },
       { label: '200g', price: 120 },
       { label: '500g', price: 300 },
       { label: '1 kg', price: 600 }
-    ]
-  },
-  {
-    id: 'turmeric',
-    name: 'Turmeric Powder',
-    subtitle: 'Single-Origin Salem Haldi',
-    image: './assets/spice-turmeric.jpg',
-    moods: ['daily', 'immunity', 'combo'],
-    origin: 'Salem & Erode, TN',
-    badge: '₹600 / kg',
-    desc: 'Golden heirloom haldi fingers rich in natural curcumin—earthy, aromatic, and 100% free from starch fillers.',
-    batch: 'BATCH #TUR-208 • Rate: ₹600/kg',
-    packs: [
-      { label: '100g', price: 60 },
-      { label: '200g', price: 120 },
-      { label: '500g', price: 300 },
-      { label: '1 kg', price: 600 }
-    ]
-  },
-  {
-    id: 'coriander',
-    name: 'Coriander Powder',
-    subtitle: 'Slow-Roasted Green Dhaniya',
-    image: './assets/spice-coriander.jpg',
-    moods: ['daily', 'tadka', 'combo'],
-    origin: 'Kota & Ramganj Mandi',
-    badge: '₹600 / kg',
-    desc: 'Emerald-green parrot dhaniya seeds lightly roasted and stone-milled for a sweet, citrusy base in every gravy.',
-    batch: 'BATCH #COR-311 • Rate: ₹600/kg',
-    packs: [
-      { label: '100g', price: 60 },
-      { label: '200g', price: 120 },
-      { label: '500g', price: 300 },
-      { label: '1 kg', price: 600 }
-    ]
+    ],
+    desc: 'Stemless whole red chillies cool-ground below 35°C. Vibrant natural crimson colour with zero Sudan dye.'
   },
   {
     id: 'starter-trio',
     name: 'Essential Kitchen Trio',
-    subtitle: 'Chilli + Turmeric + Coriander',
+    featured: true,
+    meta: 'CHILLI + HALDI + DHANIYA • ★ 5.0 (2,140)',
     image: './assets/spice-turmeric.jpg',
-    isTrio: true,
-    moods: ['daily', 'tadka', 'immunity', 'combo'],
-    origin: 'All 3 Launch Spices',
-    badge: 'Combo Pack',
-    desc: 'All three Poshvik launch spices together—ideal for stocking up your everyday Indian kitchen at ₹600/kg.',
-    batch: 'BATCH #TRIO-01 • Rate: ₹600/kg',
     packs: [
-      { label: '3 × 200g', price: 360 },
-      { label: '3 × 500g', price: 900 },
-      { label: '3 × 1 kg', price: 1800 }
-    ]
+      { label: '3×100g', price: 180 },
+      { label: '3×200g', price: 360 },
+      { label: '3×500g', price: 900 },
+      { label: '3×1kg', price: 1800 }
+    ],
+    desc: 'All three Poshvik launch spices together in resealable zip-lock pouches at flat ₹600/kg.'
+  },
+  {
+    id: 'turmeric',
+    name: 'Salem Turmeric Powder',
+    meta: '3.5%+ CURCUMIN • ★ 4.9 (1,580)',
+    image: './assets/spice-turmeric.jpg',
+    packs: [
+      { label: '100g', price: 60 },
+      { label: '200g', price: 120 },
+      { label: '500g', price: 300 },
+      { label: '1 kg', price: 600 }
+    ],
+    desc: 'Single-origin Salem heirloom haldi fingers—deep golden colour and zero starch fillers.'
+  },
+  {
+    id: 'coriander',
+    name: 'Roasted Coriander',
+    meta: 'KOTA DHANIYA • ★ 4.8 (942)',
+    image: './assets/spice-coriander.jpg',
+    packs: [
+      { label: '100g', price: 60 },
+      { label: '200g', price: 120 },
+      { label: '500g', price: 300 },
+      { label: '1 kg', price: 600 }
+    ],
+    desc: 'Parrot-green coriander seeds lightly roasted and stone-milled for sweet, citrusy Indian gravies.'
   }
 ];
 
-const ROADMAP = [
-  {
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c4 0 7 3.5 7 8.5S15.5 21 12 21s-7-4.5-7-9.5S8 3 12 3z"/></svg>`,
-    tag: 'Coming Soon',
-    title: 'Dry Fruits & Nuts',
-    desc: 'Kashmiri almonds, W240 cashews, walnuts, and raisins—vacuum-sealed for crunch.'
-  },
-  {
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M7 7l5-5 5 5M7 13l5-5 5 5"/></svg>`,
-    tag: 'Coming Soon',
-    title: 'Chakki Fresh Atta',
-    desc: 'MP Sharbati whole wheat and multigrain flours stone-milled fresh to order.'
-  },
-  {
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg>`,
-    tag: 'Coming Soon',
-    title: 'Aged Basmati Rice',
-    desc: '2-year aged extra-long grain Himalayan foothills basmati for biryani & daily meals.'
-  },
-  {
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M17 8h1a4 4 0 0 1 0 8h-1"/></svg>`,
-    tag: 'Coming Soon',
-    title: 'Masala Chai & Blends',
-    desc: 'Assam CTC blended with green cardamom, ginger, and signature Garam Masalas.'
-  }
+const ACCORDION_STEPS = [
+  { title: 'Sourcing & selection', body: 'We procure single-origin whole spices directly from Guntur, Salem, and Kota—never mixed mandi lots.' },
+  { title: 'Cleaning & sorting', body: 'Every batch is cleaned, destemmed, and gravity-sorted so only pure whole pods and seeds reach the mill.' },
+  { title: 'Cool grinding', body: 'High-heat mills burn volatile oils. Our cool-grinding (< 35°C) locks natural colour, heat, and aroma.' },
+  { title: 'Quality checks', body: 'Tested for zero artificial dyes (Sudan red / lead chromate), zero starch fillers, and moisture balance.' },
+  { title: 'Packing', body: 'Sealed in moisture-barrier zip-lock pouches so every spoon stays as fresh as the day it was ground.' }
 ];
 
-const MOODS = [
-  { id: 'all', label: 'All Spices' },
-  { id: 'daily', label: 'Everyday Dal & Sabzi' },
-  { id: 'tadka', label: 'Spicy Tadka' },
-  { id: 'immunity', label: 'Haldi Wellness' },
-  { id: 'combo', label: 'Stock-Up Trio' }
+const DISHES = [
+  { name: 'Dal Tadka', tag: 'BOLD & AROMATIC', img: './assets/spice-chilli.jpg', id: 'red-chilli' },
+  { name: 'Haldi Doodh', tag: 'WARM & HEALING', img: './assets/spice-turmeric.jpg', id: 'turmeric' },
+  { name: 'Aloo Gobhi', tag: 'HEARTY & HOMELY', img: './assets/spice-coriander.jpg', id: 'coriander' },
+  { name: 'Paneer Curry', tag: 'RICH & VIBRANT', img: './assets/spice-chilli.jpg', id: 'starter-trio' },
+  { name: 'Rajma Chawal', tag: 'COMFORTING CLASSIC', img: './assets/spice-turmeric.jpg', id: 'starter-trio' }
+];
+
+const LESSONS = [
+  { tag: 'LESSON 01 • SPICE BASICS', title: 'Why Cool-Grinding Below 35°C Changes Your Tadka', desc: 'Traditional high-speed grinders heat spices up to 85°C, evaporating delicate essential oils. Cool grinding keeps aroma intact.' },
+  { tag: 'PHASE 2 • COMING SOON', title: 'Dry Fruits & Chakki Fresh Atta Launching Next', desc: 'After Red Chilli, Turmeric & Coriander, Poshvik expands to Kashmiri Almonds, Cashews & MP Sharbati Chakki Atta.' },
+  { tag: 'PHASE 3 • COMING SOON', title: 'Aged Basmati Rice & Signature Masala Chai', desc: '2-year aged Himalayan foothills Basmati and Assam CTC Masala Chai blended with green cardamom.' }
 ];
 
 const state = {
   slide: 0,
-  mood: 'all',
-  searchQuery: '',
-  selectedPack: { 'red-chilli': 3, turmeric: 3, coriander: 3, 'starter-trio': 1 },
-  promoCode: '',
-  cart: JSON.parse(localStorage.getItem('poshvik_zoff_cart') || '[]')
+  lesson: 0,
+  openAcc: 1,
+  search: '',
+  selectedPack: { 'red-chilli': 3, 'starter-trio': 2, turmeric: 3, coriander: 3 },
+  cart: JSON.parse(localStorage.getItem('poshvik_zoff_v2_cart') || '[]')
 };
 
-const $ = (sel) => document.querySelector(sel);
-
-function saveCart() {
-  localStorage.setItem('poshvik_zoff_cart', JSON.stringify(state.cart));
-}
+const $ = (s) => document.querySelector(s);
 
 function showToast(msg) {
   const t = $('#toast');
   t.textContent = msg;
   t.classList.add('show');
-  clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => t.classList.remove('show'), 2500);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-function renderHeroSlide(idx) {
-  state.slide = idx;
-  const s = HERO_SLIDES[idx];
-  const hero = $('#heroCarousel');
-  hero.className = `hero-carousel ${s.theme}`;
-  $('#heroKicker').textContent = s.kicker;
-  const hl = $('#heroHeadline');
-  hl.classList.remove('animate-in');
-  void hl.offsetWidth;
-  hl.innerHTML = s.headline;
-  hl.classList.add('animate-in');
+function renderHero(idx) {
+  state.slide = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+  const s = HERO_SLIDES[state.slide];
+  $('#heroCarousel').className = `hero-carousel ${s.theme}`;
+  $('#heroEyebrow').textContent = s.eyebrow;
+  $('#heroHeadline').innerHTML = s.headline;
   $('#heroSub').textContent = s.sub;
-  $('#slideDots').innerHTML = HERO_SLIDES.map(
-    (_, i) => `<button class="slide-dot ${i === idx ? 'active' : ''}" onclick="setHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>`
-  ).join('');
+  $('#heroCta').textContent = s.cta;
+  $('#heroCounter').textContent = `0${state.slide + 1} / 0${HERO_SLIDES.length}`;
 }
 
-window.setHeroSlide = function (idx) {
-  renderHeroSlide(idx);
-};
-
-function renderMoods() {
-  $('#moodPills').innerHTML = MOODS.map(
-    (m) => `<button class="mood-pill ${state.mood === m.id ? 'active' : ''}" data-mood="${m.id}">${m.label}</button>`
-  ).join('');
-}
-
-function attachTiltListeners() {
-  document.querySelectorAll('.p-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
-      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
-      card.style.transform = `perspective(700px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-}
-
-function renderProducts() {
-  const q = state.searchQuery.trim().toLowerCase();
-  const list = PRODUCTS.filter((p) => {
-    const matchMood = state.mood === 'all' || p.moods.includes(state.mood);
-    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q);
-    return matchMood && matchSearch;
-  });
-
-  $('#productGrid').innerHTML = list.length
-    ? list
-        .map((p) => {
-          const packIdx = state.selectedPack[p.id] ?? 0;
-          const pack = p.packs[packIdx];
-          const mediaHtml = p.isTrio
-            ? `<div class="p-trio-grid">
-                <img src="./assets/spice-chilli.jpg" alt="Red Chilli" />
-                <img src="./assets/spice-turmeric.jpg" alt="Turmeric" />
-                <img src="./assets/spice-coriander.jpg" alt="Coriander" />
-              </div>`
-            : `<img src="${p.image}" alt="${p.name}" loading="lazy" />`;
-
-          return `
-            <article class="p-card">
-              <div class="p-media" onclick="openQuickView('${p.id}')">
-                ${mediaHtml}
-                <span class="p-badge">${p.badge}</span>
-              </div>
-              <div class="p-body">
-                <div class="p-origin">${p.origin}</div>
-                <h3 class="p-title" onclick="openQuickView('${p.id}')">${p.name}</h3>
-                <p class="p-desc">${p.desc}</p>
-                <div class="pack-pills">
-                  ${p.packs
-                    .map(
-                      (pk, idx) =>
-                        `<button class="pack-pill ${idx === packIdx ? 'active' : ''}" onclick="selectPack('${p.id}', ${idx})">${pk.label}</button>`
-                    )
-                    .join('')}
-                </div>
-                <div class="p-bottom">
-                  <div>
-                    <span class="p-price">₹${pack.price}</span>
-                    <span class="p-weight">${pack.label} &bull; ₹600/kg</span>
-                  </div>
-                  <button class="add-btn" onclick="addToCart('${p.id}')">+ Add</button>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join('')
-    : `<div style="grid-column:1/-1;text-align:center;padding:40px;font-weight:600;">No spices matched "${state.searchQuery}".</div>`;
-
-  attachTiltListeners();
-}
-
-function renderRoadmap() {
-  $('#roadmapGrid').innerHTML = ROADMAP.map(
-    (r) => `
-      <article class="rm-card">
-        <div>
-          <div class="rm-top">
-            <div class="rm-icon">${r.icon}</div>
-            <span class="rm-tag">${r.tag}</span>
-          </div>
-          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">${r.title}</h3>
-          <p style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:16px;">${r.desc}</p>
+function renderFlavours() {
+  $('#flavourGrid').innerHTML = FLAVOURS.map(
+    (f) => `
+      <div class="flavour-card" onclick="${f.target ? `openQuickView('${f.target}')` : `showToast('${f.title} launching in Phase 2/3!')`}">
+        <div class="flavour-top" style="background:${f.color};">
+          <img src="${f.img}" alt="${f.title}" loading="lazy" />
         </div>
-        <button class="mood-pill" style="width:100%;justify-content:center;" onclick="showToast('We will notify you when ${r.title} launches!')">Notify Me</button>
-      </article>
+        <div class="flavour-foot">
+          <span>${f.title}</span>
+          <span>&rarr;</span>
+        </div>
+      </div>
     `
   ).join('');
 }
 
-window.selectPack = function (id, idx) {
-  state.selectedPack[id] = idx;
-  renderProducts();
-};
-
-window.addToCart = function (id, customPackIdx) {
-  const prod = PRODUCTS.find((p) => p.id === id);
-  if (!prod) return;
-  const packIdx = customPackIdx !== undefined ? customPackIdx : (state.selectedPack[id] ?? 0);
-  const pack = prod.packs[packIdx];
-  const key = `${id}__${pack.label}`;
-  const existing = state.cart.find((c) => c.key === key);
-  if (existing) existing.qty += 1;
-  else state.cart.push({ key, id, packLabel: pack.label, price: pack.price, qty: 1 });
-  saveCart();
-  renderCart();
-  showToast(`Added ${prod.name} (${pack.label})`);
-};
-
-window.updateQty = function (key, delta) {
-  const item = state.cart.find((c) => c.key === key);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) state.cart = state.cart.filter((c) => c.key !== key);
-  saveStateAndRender();
-};
-
-function saveStateAndRender() {
-  saveCart();
-  renderCart();
+function renderBestsellers() {
+  const q = state.search.trim().toLowerCase();
+  const list = PRODUCTS.filter((p) => !q || p.name.toLowerCase().includes(q));
+  $('#bestsellerGrid').innerHTML = list
+    .map((p) => {
+      const idx = state.selectedPack[p.id] ?? 0;
+      const pk = p.packs[idx];
+      return `
+        <article class="bs-card ${p.featured ? 'featured' : ''}">
+          <div class="bs-media" onclick="openQuickView('${p.id}')">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="bs-title" onclick="openQuickView('${p.id}')">${p.name}</div>
+          <div class="bs-meta">${p.meta}</div>
+          <div class="pack-pills">
+            ${p.packs.map((x, i) => `<button class="pack-pill ${i === idx ? 'active' : ''}" onclick="selectPack('${p.id}', ${i})">${x.label}</button>`).join('')}
+          </div>
+          <div class="bs-price">₹${pk.price} <span class="mono" style="font-size:0.72rem;color:var(--muted);font-weight:500;">(₹600/kg)</span></div>
+          <button class="btn-orange-3d" style="width:100%;" onclick="addToCart('${p.id}')">Add +</button>
+        </article>
+      `;
+    })
+    .join('');
 }
 
+function renderAccordion() {
+  $('#accList').innerHTML = ACCORDION_STEPS.map(
+    (a, i) => `
+      <div class="acc-item ${state.openAcc === i ? 'open' : ''}">
+        <button class="acc-head" onclick="toggleAcc(${i})">
+          <span>${a.title}</span>
+          <span>${state.openAcc === i ? '✕' : '+'}</span>
+        </button>
+        <div class="acc-body">${a.body}</div>
+      </div>
+    `
+  ).join('');
+}
+
+window.toggleAcc = function (i) {
+  state.openAcc = state.openAcc === i ? -1 : i;
+  renderAccordion();
+};
+
+function renderDishes() {
+  $('#dishGrid').innerHTML = DISHES.map(
+    (d) => `
+      <div class="dish-card" onclick="openQuickView('${d.id}')">
+        <div class="dish-img-box"><img src="${d.img}" alt="${d.name}" loading="lazy" /></div>
+        <div style="font-size:1.15rem;font-weight:800;">${d.name}</div>
+        <div class="mono" style="font-size:0.7rem;opacity:0.9;">${d.tag}</div>
+      </div>
+    `
+  ).join('');
+}
+
+function renderLesson(idx) {
+  state.lesson = (idx + LESSONS.length) % LESSONS.length;
+  const l = LESSONS[state.lesson];
+  $('#lessonTag').textContent = `${l.tag} • 0${state.lesson + 1}/0${LESSONS.length}`;
+  $('#lessonTitle').textContent = l.title;
+  $('#lessonDesc').textContent = l.desc;
+}
+
+window.selectPack = function (id, idx) {
+  state.selectedPack[id] = idx;
+  renderBestsellers();
+};
+
+window.addToCart = function (id, customIdx) {
+  const p = PRODUCTS.find((x) => x.id === id);
+  if (!p) return;
+  const idx = customIdx !== undefined ? customIdx : (state.selectedPack[id] ?? 0);
+  const pk = p.packs[idx];
+  const key = `${id}__${pk.label}`;
+  const ex = state.cart.find((c) => c.key === key);
+  if (ex) ex.qty += 1;
+  else state.cart.push({ key, id, pack: pk.label, price: pk.price, qty: 1 });
+  localStorage.setItem('poshvik_zoff_v2_cart', JSON.stringify(state.cart));
+  renderCart();
+  showToast(`Added ${p.name} (${pk.label})`);
+};
+
+window.updateQty = function (key, d) {
+  const item = state.cart.find((c) => c.key === key);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) state.cart = state.cart.filter((c) => c.key !== key);
+  localStorage.setItem('poshvik_zoff_v2_cart', JSON.stringify(state.cart));
+  renderCart();
+};
+
 function renderCart() {
-  const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
+  const count = state.cart.reduce((s, i) => s + i.qty, 0);
+  const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
   $('#cartCount').textContent = count;
-
-  const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-  const freeThreshold = 499;
-  const pct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
-  $('#shipFill').style.width = `${pct}%`;
-  $('#shipText').innerHTML =
-    subtotal >= freeThreshold
-      ? `<strong>Free Delivery</strong> unlocked!`
-      : `Add <strong>₹${freeThreshold - subtotal}</strong> more for Free Delivery`;
-
-  const body = $('#cartItems');
-  if (!state.cart.length) {
-    body.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--muted);font-weight:600;">Your cart is empty. Add Red Chilli, Turmeric, or Coriander!</div>`;
-  } else {
-    body.innerHTML = state.cart
-      .map((item) => {
-        const p = PRODUCTS.find((x) => x.id === item.id);
-        if (!p) return '';
-        return `<div class="cart-item">
-          <img class="ci-thumb" src="${p.image}" alt="${p.name}" />
-          <div class="ci-info">
-            <div style="font-weight:800;font-size:0.94rem;">${p.name}</div>
-            <div style="font-size:0.76rem;color:var(--muted);">${item.packLabel} &bull; ₹${item.price}</div>
-            <div class="ci-qty">
-              <button onclick="updateQty('${item.key}', -1)">−</button>
-              <span class="mono" style="font-size:0.84rem;font-weight:700;">${item.qty}</span>
-              <button onclick="updateQty('${item.key}', 1)">+</button>
+  $('#cartSubtotal').textContent = `₹${sub}`;
+  $('#cartItems').innerHTML = state.cart.length
+    ? state.cart
+        .map((i) => {
+          const p = PRODUCTS.find((x) => x.id === i.id);
+          return `<div class="cart-item">
+            <img class="ci-thumb" src="${p ? p.image : './assets/spice-chilli.jpg'}" alt="${i.id}" />
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:0.9rem;">${p ? p.name : i.id}</div>
+              <div style="font-size:0.76rem;color:var(--muted);">${i.pack} &bull; ₹${i.price}</div>
+              <div class="ci-qty">
+                <button onclick="updateQty('${i.key}', -1)">−</button>
+                <span class="mono" style="font-size:0.82rem;font-weight:700;">${i.qty}</span>
+                <button onclick="updateQty('${i.key}', 1)">+</button>
+              </div>
             </div>
-          </div>
-          <div style="font-weight:800;">₹${item.price * item.qty}</div>
-        </div>`;
-      })
-      .join('');
-  }
-
-  let discountPct = 0;
-  if (state.promoCode === 'PACK2SAVE5' && count >= 2) discountPct = 5;
-  else if (state.promoCode === 'PACK3SAVE10' && count >= 3) discountPct = 10;
-  else if (state.promoCode === 'PACK6SAVE15' && count >= 6) discountPct = 15;
-  else if (state.promoCode === 'POSHVIK25') discountPct = 25;
-
-  const discount = Math.round((subtotal * discountPct) / 100);
-  $('#cartSubtotal').textContent = `₹${Math.max(0, subtotal - discount)}`;
-  $('#promoNote').textContent = discountPct
-    ? `${state.promoCode} applied (${discountPct}% off: -₹${discount})`
-    : 'Try POSHVIK25, PACK2SAVE5, PACK3SAVE10, PACK6SAVE15';
+            <div style="font-weight:800;">₹${i.price * i.qty}</div>
+          </div>`;
+        })
+        .join('')
+    : `<div style="text-align:center;padding:48px 16px;color:var(--muted);">Your cart is empty.</div>`;
 }
 
 window.openQuickView = function (id) {
   const p = PRODUCTS.find((x) => x.id === id);
   if (!p) return;
-  const packIdx = state.selectedPack[p.id] ?? 0;
-  const pack = p.packs[packIdx];
-  $('#qvContent').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <span class="mono" style="font-size:0.74rem;font-weight:700;color:var(--orange);">${p.batch}</span>
+  const idx = state.selectedPack[p.id] ?? 0;
+  const pk = p.packs[idx];
+  $('#qvBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <span class="mono" style="font-size:0.74rem;color:var(--orange);font-weight:700;">POSHVIK • ₹600/KG</span>
       <button class="close-btn" onclick="closeModals()">✕</button>
     </div>
-    <img src="${p.image}" alt="${p.name}" style="width:100%;height:200px;object-fit:cover;border-radius:14px;border:2px solid var(--ink);margin-bottom:14px;" />
-    <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:6px;">${p.name}</h2>
-    <p style="font-size:0.9rem;color:var(--ink-soft);margin-bottom:14px;">${p.desc}</p>
+    <img src="${p.image}" alt="${p.name}" style="width:100%;height:210px;object-fit:cover;border-radius:14px;border:2px solid var(--ink);margin-bottom:12px;" />
+    <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">${p.name}</h2>
+    <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">${p.desc}</p>
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span style="font-size:1.35rem;font-weight:800;">₹${pack.price} <small style="font-size:0.78rem;color:var(--muted);">(${pack.label})</small></span>
-      <button class="add-btn" onclick="addToCart('${p.id}', ${packIdx}); closeModals();">Add to Cart</button>
+      <span style="font-size:1.35rem;font-weight:800;">₹${pk.price} <small style="font-size:0.76rem;color:var(--muted);">(${pk.label})</small></span>
+      <button class="btn-orange-3d" onclick="addToCart('${p.id}', ${idx}); closeModals();">Add to Cart +</button>
     </div>
   `;
   $('#backdrop').classList.add('open');
-  $('#quickViewModal').classList.add('open');
-};
-
-window.openOfferModal = function () {
-  $('#backdrop').classList.add('open');
-  $('#offerModal').classList.add('open');
+  $('#qvModal').classList.add('open');
 };
 
 window.closeModals = function () {
   $('#backdrop').classList.remove('open');
   $('#cartDrawer').classList.remove('open');
-  $('#quickViewModal').classList.remove('open');
-  $('#offerModal').classList.remove('open');
+  $('#qvModal').classList.remove('open');
 };
 
-function initScrollAndCounters() {
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-    $('#scrollProgress').style.width = `${Math.min(100, pct)}%`;
-  });
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        entry.target.querySelectorAll('.stat-num[data-target]').forEach((el) => {
-          if (el.dataset.done) return;
-          el.dataset.done = '1';
-          const target = Number(el.dataset.target);
-          const prefix = el.dataset.prefix || '';
-          const suffix = el.dataset.suffix || '';
-          let cur = 0;
-          const step = Math.max(1, Math.ceil(target / 30));
-          const timer = setInterval(() => {
-            cur = Math.min(target, cur + step);
-            el.textContent = `${prefix}${cur}${suffix}`;
-            if (cur >= target) clearInterval(timer);
-          }, 24);
-        });
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+function startDealTimer() {
+  let secs = 2 * 3600 + 26 * 60 + 45;
+  setInterval(() => {
+    secs = secs > 0 ? secs - 1 : 2 * 3600 + 26 * 60;
+    const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+    const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    $('#dtHrs').textContent = h;
+    $('#dtMin').textContent = m;
+    $('#dtSec').textContent = s;
+  }, 1000);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderHeroSlide(0);
-  renderMoods();
-  renderProducts();
-  renderRoadmap();
+  renderHero(0);
+  renderFlavours();
+  renderBestsellers();
+  renderAccordion();
+  renderDishes();
+  renderLesson(0);
   renderCart();
-  initScrollAndCounters();
+  startDealTimer();
 
-  setInterval(() => {
-    renderHeroSlide((state.slide + 1) % HERO_SLIDES.length);
-  }, 5500);
+  setInterval(() => renderHero(state.slide + 1), 6000);
 
-  const placeholders = ['Search "Red Chilli"', 'Search "Turmeric"', 'Search "Coriander"', 'Search "1 kg"'];
-  let phIdx = 0;
+  const ph = ['Search "Red Chilli"', 'Search "Turmeric Powder"', 'Search "Coriander"'];
+  let pi = 0;
   setInterval(() => {
-    phIdx = (phIdx + 1) % placeholders.length;
-    $('#navSearch').placeholder = placeholders[phIdx];
-  }, 2800);
+    pi = (pi + 1) % ph.length;
+    $('#navSearch').placeholder = ph[pi];
+  }, 2600);
 
   $('#navSearch').addEventListener('input', (e) => {
-    state.searchQuery = e.target.value;
-    renderProducts();
-  });
-
-  $('#moodPills').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-mood]');
-    if (!btn) return;
-    state.mood = btn.dataset.mood;
-    renderMoods();
-    renderProducts();
+    state.search = e.target.value;
+    renderBestsellers();
   });
 
   $('#openCartBtn').addEventListener('click', () => {
@@ -453,64 +346,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('#backdrop').addEventListener('click', closeModals);
 
-  $('#cmpRange').addEventListener('input', (e) => {
-    const val = e.target.value;
-    $('#cmpPoshvik').style.clipPath = `inset(0 ${100 - val}% 0 0)`;
-    $('#cmpHandle').style.left = `${val}%`;
-  });
-
-  $('#applyPromoBtn').addEventListener('click', () => {
-    state.promoCode = $('#promoInput').value.trim().toUpperCase();
-    renderCart();
-    showToast(`Promo code ${state.promoCode} checked!`);
-  });
-
   $('#checkoutBtn').addEventListener('click', () => {
     if (!state.cart.length) return showToast('Add a spice pack first!');
     state.cart = [];
-    state.promoCode = '';
-    saveCart();
+    localStorage.setItem('poshvik_zoff_v2_cart', '[]');
     renderCart();
     closeModals();
     showToast('Pre-order received! We will confirm dispatch soon.');
   });
 
-  $('#spinBtn').addEventListener('click', () => {
-    const btn = $('#spinBtn');
-    btn.disabled = true;
-    let ticks = 0;
-    const iv = setInterval(() => {
-      const rand = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
-      $('#pickerThumb').src = rand.image;
-      $('#pickerTitle').textContent = rand.name;
-      $('#pickerMeta').textContent = `${rand.origin} • ₹600/kg`;
-      $('#pickerAdd').dataset.id = rand.id;
-      ticks++;
-      if (ticks > 8) {
-        clearInterval(iv);
-        btn.disabled = false;
-      }
-    }, 80);
-  });
-
-  $('#pickerAdd').addEventListener('click', (e) => {
-    addToCart(e.currentTarget.dataset.id || PRODUCTS[0].id);
-  });
-
-  $('#offerForm').addEventListener('submit', (e) => {
+  $('#nlForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const email = $('#offerEmail').value.trim();
-    if (!email) return;
-    state.promoCode = 'POSHVIK25';
-    renderCart();
-    closeModals();
-    showToast(`Code POSHVIK25 (25% OFF) unlocked for ${email}!`);
+    const em = $('#nlEmail').value.trim();
+    if (!em) return;
+    $('#nlEmail').value = '';
+    showToast(`Subscribed ${em} to Poshvik Spice Club!`);
   });
-
-  setTimeout(() => {
-    if (!sessionStorage.getItem('poshvik_offer_seen')) {
-      sessionStorage.setItem('poshvik_offer_seen', '1');
-      openOfferModal();
-    }
-  }, 2200);
 });
