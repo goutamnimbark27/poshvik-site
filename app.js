@@ -205,18 +205,15 @@ function renderBsCard(p, offset) {
   const pk = p.packs[idx];
   const posClass = offset === 0 ? 'pos-center' : Math.abs(offset) === 1 ? 'pos-near' : 'pos-outer';
   return `
-    <article class="bs-card ${posClass}">
-      <div class="bs-media" style="background:${p.bg};" onclick="openQuickView('${p.id}', this.closest('.bs-card'))">
+    <article class="bs-card ${posClass}" onclick="openQuickView('${p.id}', this)">
+      <div class="bs-media" style="background:${p.bg};">
         <div class="bs-sun"></div>
         <img src="${p.image}" alt="${p.name}" loading="lazy" />
       </div>
-      <div class="bs-title" onclick="openQuickView('${p.id}', this.closest('.bs-card'))">${p.name}</div>
-      <div class="bs-meta">${p.meta}</div>
-      <div class="pack-pills">
-        ${p.packs.map((x, i) => `<button class="pack-pill ${i === idx ? 'active' : ''}" onclick="event.stopPropagation(); selectPack('${p.id}', ${i})">${x.label}</button>`).join('')}
-      </div>
+      <div class="bs-title">${p.name}</div>
+      <div class="bs-meta">${pk.label} &bull; ${p.meta}</div>
       <div class="bs-price">₹${pk.price}</div>
-      <button class="btn-orange-3d" style="width:100%;" onclick="event.stopPropagation(); addToCart('${p.id}')">Add +</button>
+      <button class="btn-orange-3d" style="width:100%;padding:10px;" onclick="event.stopPropagation(); addToCart('${p.id}')">Add +</button>
     </article>
   `;
 }
@@ -332,7 +329,10 @@ window.openQuickView = function (id, el) {
     </div>
     <img src="${p.image}" alt="${p.name}" style="width:100%;height:260px;object-fit:contain;background:#ede6da;border-radius:14px;border:2px solid var(--ink);margin-bottom:12px;" />
     <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">${p.name}</h2>
-    <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:14px;">${p.desc}</p>
+    <p style="font-size:0.88rem;color:var(--ink-soft);margin-bottom:12px;">${p.desc}</p>
+    <div style="display:flex;gap:6px;margin-bottom:14px;">
+      ${p.packs.map((x, i) => `<button style="flex:1;padding:7px;border-radius:8px;border:1.5px solid var(--ink);background:${i === idx ? 'var(--ink)' : 'var(--cream)'};color:${i === idx ? 'var(--yellow)' : 'var(--ink)'};font-family:var(--font-mono);font-size:0.74rem;font-weight:700;cursor:pointer;" onclick="selectPack('${p.id}', ${i}); openQuickView('${p.id}');">${x.label} (₹${x.price})</button>`).join('')}
+    </div>
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <span style="font-size:1.35rem;font-weight:800;">₹${pk.price} <small style="font-size:0.76rem;color:var(--muted);">(${pk.label})</small></span>
       <button class="btn-orange-3d" onclick="addToCart('${p.id}', ${idx}); closeModals();">Add to Cart +</button>

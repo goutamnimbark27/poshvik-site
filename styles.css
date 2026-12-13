@@ -401,84 +401,81 @@ body {
   transition: background 0.18s;
 }
 
-/* 5. Bestsellers — ZOFF Stepped 5-Card Coverflow Carousel */
+/* 5. Bestsellers — Exact ZOFF Full-Width 5-Card Stepped Coverflow */
 .bs-carousel-wrap {
-  position: relative;
-  padding: 20px 0 10px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  padding: 16px 0 8px;
 }
 
 .bestseller-grid {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  overflow: hidden;
-  padding: 24px 8px;
+  gap: 20px;
+  padding: 26px 0;
+  width: 100%;
 }
 
 .bs-card {
   background: var(--white);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 22px;
-  padding: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  flex: 0 0 250px;
+  flex: 0 0 245px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease;
   cursor: pointer;
 }
 
 .bs-card.pos-outer {
-  transform: scale(0.84);
-  opacity: 0.85;
+  flex: 0 0 215px;
+  transform: scale(0.88);
+  opacity: 0.88;
 }
 
 .bs-card.pos-near {
-  transform: scale(0.95);
-  opacity: 0.96;
+  flex: 0 0 245px;
+  transform: scale(0.96);
+  opacity: 0.97;
 }
 
 .bs-card.pos-center {
-  flex: 0 0 290px;
+  flex: 0 0 285px;
   transform: scale(1.06);
   z-index: 5;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.14);
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.14);
   opacity: 1;
 }
 
-.bs-card:hover {
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.14);
-}
-
 .bs-media {
-  height: 235px;
-  border-radius: 16px;
+  height: 225px;
+  border-radius: 14px;
   overflow: hidden;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   position: relative;
   display: grid;
   place-items: center;
-  padding: 12px;
+  padding: 10px;
 }
 
-.bs-card.pos-center .bs-media {
-  height: 265px;
-}
+.bs-card.pos-outer .bs-media { height: 195px; }
+.bs-card.pos-center .bs-media { height: 260px; }
 
 .bs-sun {
   position: absolute;
-  width: 155px;
-  height: 155px;
+  width: 145px;
+  height: 145px;
   border-radius: 50%;
   background: var(--yellow);
   z-index: 1;
 }
 
-.bs-card.pos-center .bs-sun {
-  width: 175px;
-  height: 175px;
-}
+.bs-card.pos-center .bs-sun { width: 175px; height: 175px; }
 
 .bs-media img {
   position: relative;
@@ -487,23 +484,15 @@ body {
   height: 100%;
   object-fit: contain;
   display: block;
-  border-radius: 10px;
+  border-radius: 8px;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .bs-card:hover .bs-media img { transform: scale(1.06); }
 
-.bs-title { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
-.bs-meta { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; }
-
-.pack-pills { display: flex; gap: 5px; margin-bottom: 10px; }
-.pack-pill {
-  flex: 1; padding: 4px 2px; border-radius: 6px; border: 1.5px solid #d5d5d5;
-  background: var(--cream); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; cursor: pointer;
-}
-.pack-pill.active { background: var(--ink); color: var(--yellow); border-color: var(--ink); }
-
-.bs-price { font-size: 1.18rem; font-weight: 800; margin-bottom: 12px; }
+.bs-title { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bs-meta { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bs-price { font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; }
 
 .bs-nav-row {
   display: flex;
