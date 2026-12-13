@@ -154,7 +154,11 @@ function renderHeroSlide(idx) {
   const hero = $('#heroCarousel');
   hero.className = `hero-carousel ${s.theme}`;
   $('#heroKicker').textContent = s.kicker;
-  $('#heroHeadline').innerHTML = s.headline;
+  const hl = $('#heroHeadline');
+  hl.classList.remove('animate-in');
+  void hl.offsetWidth;
+  hl.innerHTML = s.headline;
+  hl.classList.add('animate-in');
   $('#heroSub').textContent = s.sub;
   $('#slideDots').innerHTML = HERO_SLIDES.map(
     (_, i) => `<button class="slide-dot ${i === idx ? 'active' : ''}" onclick="setHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>`
@@ -169,6 +173,20 @@ function renderMoods() {
   $('#moodPills').innerHTML = MOODS.map(
     (m) => `<button class="mood-pill ${state.mood === m.id ? 'active' : ''}" data-mood="${m.id}">${m.label}</button>`
   ).join('');
+}
+
+function attachTiltListeners() {
+  document.querySelectorAll('.p-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      card.style.transform = `perspective(700px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
 }
 
 function renderProducts() {
@@ -223,6 +241,8 @@ function renderProducts() {
         })
         .join('')
     : `<div style="grid-column:1/-1;text-align:center;padding:40px;font-weight:600;">No spices matched "${state.searchQuery}".</div>`;
+
+  attachTiltListeners();
 }
 
 function renderRoadmap() {
@@ -267,9 +287,13 @@ window.updateQty = function (key, delta) {
   if (!item) return;
   item.qty += delta;
   if (item.qty <= 0) state.cart = state.cart.filter((c) => c.key !== key);
+  saveStateAndRender();
+};
+
+function saveStateAndRender() {
   saveCart();
   renderCart();
-};
+}
 
 function renderCart() {
   const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
@@ -356,12 +380,47 @@ window.closeModals = function () {
   $('#offerModal').classList.remove('open');
 };
 
+function initScrollAndCounters() {
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    $('#scrollProgress').style.width = `${Math.min(100, pct)}%`;
+  });
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.stat-num[data-target]').forEach((el) => {
+          if (el.dataset.done) return;
+          el.dataset.done = '1';
+          const target = Number(el.dataset.target);
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 30));
+          const timer = setInterval(() => {
+            cur = Math.min(target, cur + step);
+            el.textContent = `${prefix}${cur}${suffix}`;
+            if (cur >= target) clearInterval(timer);
+          }, 24);
+        });
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderHeroSlide(0);
   renderMoods();
   renderProducts();
   renderRoadmap();
   renderCart();
+  initScrollAndCounters();
 
   setInterval(() => {
     renderHeroSlide((state.slide + 1) % HERO_SLIDES.length);
@@ -393,6 +452,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   $('#backdrop').addEventListener('click', closeModals);
+
+  $('#cmpRange').addEventListener('input', (e) => {
+    const val = e.target.value;
+    $('#cmpPoshvik').style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    $('#cmpHandle').style.left = `${val}%`;
+  });
 
   $('#applyPromoBtn').addEventListener('click', () => {
     state.promoCode = $('#promoInput').value.trim().toUpperCase();
