@@ -3,597 +3,300 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poshvik — Orchard-Fresh Seasonal Fruits | Coming Soon</title>
-  <meta name="description" content="Poshvik delivers orchard-direct, naturally ripened seasonal and exotic fruits straight from Indian farms to your doorstep. Launching soon." />
+  <title>Poshvik — Orchard-Direct Fresh Fruits, GI Mangoes &amp; Gift Crates</title>
+  <meta name="description" content="Poshvik delivers 100% carbide-free, lab-tested, orchard-fresh seasonal fruits, GI-tagged mangoes, and curated harvest crates within 48 hours." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-deep: #0b1c13;
-      --bg-surface: #12281c;
-      --bg-card: #173223;
-      --bg-card-hover: #1d3e2c;
-      --cream: #f7f4ec;
-      --muted: #b3c2b8;
-      --citrus: #f59e0b;
-      --mango: #fb923c;
-      --leaf: #4ade80;
-      --berry: #e11d48;
-      --border: rgba(247, 244, 236, 0.12);
-      --border-accent: rgba(245, 158, 11, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-deep);
-      color: var(--cream);
-      line-height: 1.6;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(74, 222, 128, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(225, 29, 72, 0.08) 0%, transparent 45%);
-      min-height: 100vh;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--cream);
-    }
-
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--citrus), var(--leaf));
-      display: grid;
-      place-items: center;
-      color: #0b1c13;
-      font-family: 'Fraunces', serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-family: 'Fraunces', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border-accent);
-      background: rgba(245, 158, 11, 0.1);
-      color: var(--citrus);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--citrus);
-      color: var(--bg-deep);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 84px 0 64px;
-      text-align: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.28);
-      color: var(--leaf);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-    }
-
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--leaf);
-      box-shadow: 0 0 12px var(--leaf);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.25); }
-    }
-
-    h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      max-width: 860px;
-      margin: 0 auto 24px;
-    }
-
-    h1 em {
-      font-style: italic;
-      background: linear-gradient(120deg, var(--citrus), var(--mango), var(--leaf));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto 40px;
-    }
-
-    /* Notify Form */
-    .notify-wrap {
-      max-width: 520px;
-      margin: 0 auto 20px;
-    }
-
-    .notify-form {
-      display: flex;
-      gap: 10px;
-      padding: 6px;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .notify-form input[type="email"] {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--cream);
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      min-width: 0;
-    }
-
-    .notify-form input::placeholder {
-      color: #84988b;
-    }
-
-    .notify-form button {
-      border: none;
-      border-radius: 999px;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, var(--citrus), var(--mango));
-      color: var(--bg-deep);
-      font-weight: 700;
-      font-size: 0.92rem;
-      font-family: inherit;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .notify-form button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
-    }
-
-    .form-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 12px;
-      min-height: 20px;
-    }
-
-    .form-note.success {
-      color: var(--leaf);
-      font-weight: 500;
-    }
-
-    /* Countdown */
-    .countdown {
-      display: inline-grid;
-      grid-template-columns: repeat(4, minmax(68px, 1fr));
-      gap: 12px;
-      margin-top: 44px;
-    }
-
-    .cd-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 12px;
-    }
-
-    .cd-num {
-      display: block;
-      font-family: 'Fraunces', serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--cream);
-      line-height: 1.1;
-    }
-
-    .cd-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-top: 4px;
-      display: block;
-    }
-
-    /* Harvest Categories */
-    .section {
-      padding: 64px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--citrus);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      background: var(--bg-card-hover);
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-
-    .card-emoji {
-      font-size: 2.1rem;
-      margin-bottom: 16px;
-      display: inline-block;
-    }
-
-    .card h3 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* Pillars */
-    .pillars {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 40px 32px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 28px;
-    }
-
-    .pillar h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--cream);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pillar h4 span {
-      color: var(--leaf);
-    }
-
-    .pillar p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer {
-      padding: 36px 0 48px;
-      border-top: 1px solid var(--border);
-      margin-top: 40px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-    }
-
-    .footer-links a {
-      color: var(--cream);
-      text-decoration: none;
-      opacity: 0.85;
-      transition: opacity 0.2s;
-    }
-
-    .footer-links a:hover {
-      opacity: 1;
-      color: var(--citrus);
-    }
-
-    @media (max-width: 560px) {
-      .notify-form {
-        flex-direction: column;
-        border-radius: 20px;
-        padding: 8px;
-      }
-      .notify-form button {
-        width: 100%;
-        padding: 14px;
-      }
-      .countdown {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 8px;
-        width: 100%;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container nav">
+  <!-- Live Trust Marquee -->
+  <div class="marquee-bar" aria-label="Poshvik quality promises">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot"></span> 100% Carbide-Free Natural Ripening</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> Harvested &lt; 24h Before Dispatch</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> Zero Wax Coating • Lab Residue Tested</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> Free Express Cold-Chain Above ₹799</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> Use Code POSHVIK15 For 15% Off</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> 100% Carbide-Free Natural Ripening</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> Harvested &lt; 24h Before Dispatch</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> Zero Wax Coating • Lab Residue Tested</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> Free Express Cold-Chain Above ₹799</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> Use Code POSHVIK15 For 15% Off</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
       <a href="#" class="brand">
-        <div class="brand-mark">P</div>
-        <div class="brand-text">
-          <span class="brand-name">Poshvik</span>
-          <span class="brand-sub">Orchard-Direct Fruits</span>
+        <div class="brand-logo">P</div>
+        <div class="brand-wordmark">
+          <span class="brand-title">Poshvik</span>
+          <span class="brand-tag">Orchard-Direct</span>
         </div>
       </a>
-      <a href="#notify" class="nav-cta">Get Early Access</a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#shelves">Shop Shelves</a>
+        <a href="#picker">Orchard Picker</a>
+        <a href="#purity">Purity Lab</a>
+        <a href="#vip">VIP Harvest</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="openSearchBtn" type="button" aria-label="Search fruits">
+          <span>🔍 Search</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button class="icon-btn cart-btn" id="openCartBtn" type="button" aria-label="Open cart">
+          <span>🧺 Basket</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero container" id="notify">
-      <div class="pill">
-        <span class="pill-dot"></span>
-        Harvesting Soon &bull; Launching 2027
+    <!-- Editorial Split Hero -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            LIVE HARVEST BATCHES • 48H FARM-TO-DOOR
+          </div>
+          <h1>
+            Real fruit, picked at <span class="serif-accent">peak brix</span> — never cold-stored for months.
+          </h1>
+          <p class="hero-sub">
+            From Ratnagiri Alphonso groves to Kinnaur’s 8,200 ft apple orchards, Poshvik brings single-origin, residue-tested fruits straight to your table.
+          </p>
+          <div class="hero-ctas">
+            <a href="#shelves" class="btn-primary">Explore Harvest Shelves →</a>
+            <a href="#picker" class="btn-secondary">🎲 Let Poshvik Pick</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <span class="metric-val">42+</span>
+              <span class="metric-lbl">Partner Orchards</span>
+            </div>
+            <div>
+              <span class="metric-val">120+</span>
+              <span class="metric-lbl">Lab Residue Checks</span>
+            </div>
+            <div>
+              <span class="metric-val">0%</span>
+              <span class="metric-lbl">Carbide / Wax</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Live Batch Card -->
+        <aside class="hero-card" aria-label="Featured harvest">
+          <div class="hc-top">
+            <span class="hc-batch">● BATCH #RAT-204 LIVE</span>
+            <span class="mono" style="font-size:0.74rem;color:#b7c9be;">Brix 19.4°</span>
+          </div>
+          <div class="hc-visual">
+            <span class="hc-emoji" aria-hidden="true">🥭</span>
+            <h2 class="hc-name">Ratnagiri Alphonso</h2>
+            <div class="hc-origin">HAY-RIPENED • RATNAGIRI, MH</div>
+          </div>
+          <div class="hc-footer">
+            <div class="hc-price">₹1,299 <span>/ 1 Dozen Box</span></div>
+            <button class="btn-accent" onclick="addToCart('ratnagiri-alphonso')">+ Add Box</button>
+          </div>
+        </aside>
       </div>
+    </section>
 
-      <h1>Fresh from the orchard, <em>never cold-stored</em> for months.</h1>
+    <!-- Interactive Shelves + Mood Filter -->
+    <section class="section section-alt" id="shelves">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Shop By Mood &amp; Shelf</div>
+            <h2 class="sec-title">What’s your <span class="serif-accent">fruit mood</span> today?</h2>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="rating">Sort: Top Rated</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
 
-      <p class="hero-desc">
-        Poshvik is building India’s freshest fruit-first company—handpicked seasonal mangoes, Himalayan apples, berries, and curated fruit boxes delivered straight from partner orchards.
-      </p>
+        <!-- Mood Pills -->
+        <div class="mood-pills" id="moodPills" role="group" aria-label="Filter by occasion"></div>
 
-      <div class="notify-wrap">
-        <form class="notify-form" id="notifyForm">
-          <input type="email" id="emailInput" placeholder="Enter your email for first-harvest access" required aria-label="Email address" />
-          <button type="submit">Notify Me</button>
+        <!-- Shelf Tabs -->
+        <div class="catalog-controls">
+          <div class="shelf-tabs" id="shelfTabs" role="tablist" aria-label="Product shelves"></div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Gamified Orchard Picker -->
+    <section class="section container" id="picker">
+      <div class="picker-box">
+        <div>
+          <div class="sec-kicker" style="color:var(--accent);">Interactive Picker</div>
+          <h2 class="sec-title" style="color:#ffffff;margin-bottom:12px;">
+            Can’t decide? Let the <span class="serif-accent" style="color:var(--accent);">orchard choose</span>.
+          </h2>
+          <p style="color:#b7c9be;margin-bottom:24px;max-width:460px;">
+            Spin our harvest selector to discover today’s highest-brix seasonal pick from partner farms across India.
+          </p>
+          <button class="btn-accent" id="spinBtn" type="button">🎲 Spin Orchard Wheel</button>
+        </div>
+
+        <div class="picker-result">
+          <div class="picker-emoji" id="pickerEmoji">🍓</div>
+          <div style="flex:1;">
+            <div class="mono" style="font-size:0.72rem;color:var(--leaf-bright);margin-bottom:4px;">TODAY’S PICK</div>
+            <div id="pickerTitle" style="font-size:1.25rem;font-weight:700;">Mahabaleshwar Strawberries</div>
+            <div id="pickerMeta" style="font-size:0.84rem;color:#b7c9be;margin-bottom:12px;">Mahabaleshwar, Maharashtra • ₹399</div>
+            <button class="btn-secondary" id="pickerAdd" data-id="mahabaleshwar-berry" style="padding:8px 16px;font-size:0.84rem;">+ Add Pick to Basket</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purity Lab & Traceability -->
+    <section class="section section-alt" id="purity">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">The Poshvik Standard</div>
+            <h2 class="sec-title">Why we beat <span class="serif-accent">mandi &amp; supermarket</span> fruit.</h2>
+          </div>
+        </div>
+
+        <div class="purity-grid">
+          <article class="purity-card">
+            <span class="purity-num">01 / ZERO CARBIDE</span>
+            <h3>Hay &amp; Ethylene-Free</h3>
+            <p>Every mango, banana, and papaya ripens naturally on the tree or in paddy straw—never with calcium carbide.</p>
+          </article>
+          <article class="purity-card">
+            <span class="purity-num">02 / ZERO WAX</span>
+            <h3>Edible Skin Purity</h3>
+            <p>Our Himalayan apples and citrus skip petroleum/shellac wax coatings so you can bite straight in.</p>
+          </article>
+          <article class="purity-card">
+            <span class="purity-num">03 / 48H COLD-CHAIN</span>
+            <h3>Harvested To Order</h3>
+            <p>No 6-month cold-storage aging. Fruits leave the orchard within 24 hours of picking.</p>
+          </article>
+          <article class="purity-card">
+            <span class="purity-num">04 / BATCH QR</span>
+            <h3>Lab-Tested Traceability</h3>
+            <p>Every box carries a batch ID with harvest date, orchard altitude, and 120+ pesticide-clearance checks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP Early Harvest Club -->
+    <section class="section container" id="vip">
+      <div class="newsletter">
+        <div class="sec-kicker">VIP Harvest Club</div>
+        <h2 class="sec-title">Get <span class="serif-accent">first-pick</span> alerts &amp; 15% off.</h2>
+        <p style="color:var(--ink-soft);max-width:520px;margin:10px auto 0;">
+          Join our early-harvest list for seasonal GI mango drops, Kashmir cherry air-freights, and member-only crates.
+        </p>
+        <form class="nl-form" id="nlForm">
+          <input type="email" id="nlEmail" placeholder="Enter your email address" required aria-label="Email address" />
+          <button type="submit" class="btn-primary">Join Harvest Club</button>
         </form>
-        <p class="form-note" id="formNote">Be the first to know when our inaugural harvest boxes open.</p>
-      </div>
-
-      <div class="countdown" aria-label="Launch countdown">
-        <div class="cd-box">
-          <span class="cd-num" id="cd-days">30</span>
-          <span class="cd-label">Days</span>
-        </div>
-        <div class="cd-box">
-          <span class="cd-num" id="cd-hours">00</span>
-          <span class="cd-label">Hours</span>
-        </div>
-        <div class="cd-box">
-          <span class="cd-num" id="cd-mins">00</span>
-          <span class="cd-label">Mins</span>
-        </div>
-        <div class="cd-box">
-          <span class="cd-num" id="cd-secs">00</span>
-          <span class="cd-label">Secs</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container">
-      <div class="section-head">
-        <p class="section-kicker">What’s Coming</p>
-        <h2 class="section-title">Curated Orchards &amp; Seasonal Boxes</h2>
-      </div>
-
-      <div class="grid-4">
-        <article class="card">
-          <span class="card-emoji" aria-hidden="true">🥭</span>
-          <h3>GI-Tagged Mangoes</h3>
-          <p>Naturally ripened Ratnagiri Alphonso, Kesar, and Dasheri straight from trusted family groves.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-emoji" aria-hidden="true">🍎</span>
-          <h3>Himalayan Harvest</h3>
-          <p>Crisp Kinnaur apples, plums, peaches, and cherries picked at peak mountain sweetness.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-emoji" aria-hidden="true">🍓</span>
-          <h3>Berries &amp; Exotics</h3>
-          <p>Mahabaleshwar strawberries, Nashik grapes, dragon fruit, and avocados with zero wax coating.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-emoji" aria-hidden="true">🎁</span>
-          <h3>Artisanal Gift Crates</h3>
-          <p>Hand-packed seasonal fruit hampers for families, wellness routines, and corporate gifting.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section container">
-      <div class="pillars">
-        <div class="pillar">
-          <h4><span>01.</span> Carbide-Free Ripening</h4>
-          <p>100% natural, chemical-free ripening so every bite tastes the way nature intended.</p>
-        </div>
-        <div class="pillar">
-          <h4><span>02.</span> Farm-to-Door in 48h</h4>
-          <p>Harvested to order and dispatched rapidly—skipping long warehouse sitting times.</p>
-        </div>
-        <div class="pillar">
-          <h4><span>03.</span> Traceable Orchards</h4>
-          <p>Know the region, harvest date, and grower behind every box you open.</p>
-        </div>
+        <p id="nlMsg" class="mono" style="font-size:0.8rem;color:#15803d;margin-top:12px;min-height:20px;"></p>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer>
-    <div class="container footer-inner">
-      <span>&copy; 2026 Poshvik Fruits. All rights reserved.</span>
-      <div class="footer-links">
-        <a href="mailto:hello@poshvik.com">hello@poshvik.com</a>
-        <a href="#notify">poshvik.com</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:8px;">Poshvik Fruits</div>
+          <p style="font-size:0.9rem;max-width:340px;color:#b7c9be;">
+            India’s orchard-direct fresh fruit brand. Handpicked, lab-tested, and delivered within 48 hours of harvest.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Shelves</h4>
+          <a href="#shelves">GI-Tagged Mangoes</a>
+          <a href="#shelves">Himalayan Harvest</a>
+          <a href="#shelves">Berries &amp; Exotics</a>
+          <a href="#shelves">Artisanal Gift Crates</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="mailto:hello@poshvik.com">hello@poshvik.com</a>
+          <a href="#purity">Purity Lab</a>
+          <a href="#vip">VIP Harvest Club</a>
+          <a href="#">poshvik.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Poshvik Fruits. All rights reserved.</span>
+        <span class="mono">BUILT FOR FRESHNESS &bull; POSHVIK.COM</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    // 30-day rolling launch target from first visit (persisted in localStorage)
-    (function () {
-      const STORAGE_KEY = 'poshvik_launch_ts';
-      let target = Number(localStorage.getItem(STORAGE_KEY));
-      if (!target || target <= Date.now()) {
-        target = Date.now() + 30 * 24 * 60 * 60 * 1000;
-        localStorage.setItem(STORAGE_KEY, String(target));
-      }
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
 
-      const dEl = document.getElementById('cd-days');
-      const hEl = document.getElementById('cd-hours');
-      const mEl = document.getElementById('cd-mins');
-      const sEl = document.getElementById('cd-secs');
+  <!-- Slide-Over Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping basket">
+    <div class="drawer-head">
+      <h3 style="font-size:1.15rem;">Your Harvest Basket</h3>
+      <button class="close-btn" onclick="closeModals()" aria-label="Close basket">✕</button>
+    </div>
+    <div class="ship-bar-wrap">
+      <div id="shipText">Add ₹799 more for Free Express Shipping</div>
+      <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (POSHVIK15)" aria-label="Promo code" />
+        <button class="btn-secondary" id="applyPromoBtn" type="button" style="padding:8px 14px;font-size:0.82rem;">Apply</button>
+      </div>
+      <div id="promoNote" class="mono" style="font-size:0.74rem;color:var(--muted);margin-bottom:12px;">Try code: POSHVIK15 for 15% off</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-weight:600;">Estimated Total</span>
+        <span id="cartSubtotal" style="font-size:1.3rem;font-weight:700;">₹0</span>
+      </div>
+      <button class="btn-primary" id="checkoutBtn" type="button" style="width:100%;justify-content:center;">Request Pre-Order Dispatch →</button>
+    </div>
+  </aside>
 
-      function pad(n) {
-        return String(n).padStart(2, '0');
-      }
+  <!-- Search Modal (Ctrl+K) -->
+  <div class="modal" id="searchModal" role="dialog" aria-label="Search fruits">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong class="mono" style="font-size:0.8rem;color:var(--muted);">INSTANT HARVEST SEARCH</strong>
+      <button class="close-btn" onclick="closeModals()" aria-label="Close search">✕</button>
+    </div>
+    <input type="text" id="searchInput" class="search-input" placeholder="Search mangoes, Kinnaur, berries, gifting..." />
+    <div class="search-results" id="searchResults"></div>
+  </div>
 
-      function tick() {
-        const diff = Math.max(0, target - Date.now());
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickViewModal" role="dialog" aria-label="Product details">
+    <div id="qvContent"></div>
+  </div>
 
-        dEl.textContent = pad(days);
-        hEl.textContent = pad(hours);
-        mEl.textContent = pad(mins);
-        sEl.textContent = pad(secs);
-      }
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      tick();
-      setInterval(tick, 1000);
-    })();
-
-    // Early access form handler
-    document.getElementById('notifyForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const input = document.getElementById('emailInput');
-      const note = document.getElementById('formNote');
-      const email = input.value.trim();
-      if (!email) return;
-
-      note.textContent = `You're on the list! We'll notify ${email} as soon as Poshvik launches.`;
-      note.classList.add('success');
-      input.value = '';
-    });
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
