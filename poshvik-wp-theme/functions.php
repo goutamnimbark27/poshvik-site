@@ -111,7 +111,7 @@ function poshvik_send_sms_otp($phone10, $otp) {
  * Enqueue Theme Styles, Scripts & Google Identity Services
  */
 add_action('wp_enqueue_scripts', function () {
-  $ver = '1.0.2';
+  $ver = '1.0.3';
   wp_enqueue_style('poshvik-fonts', 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Lilita+One&family=Noto+Sans+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap', [], null);
   wp_enqueue_style('poshvik-store', get_template_directory_uri() . '/assets/store.css', [], $ver);
 

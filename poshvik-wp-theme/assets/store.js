@@ -54,6 +54,7 @@ const state = {
   user: WP.user,
   otpStep: 'phone',
   otpPhone: '',
+  demoOtp: '',
   selectedPack: { 'red-chilli': 3, 'starter-trio': 2, turmeric: 3, coriander: 3 },
   cart: JSON.parse(localStorage.getItem('poshvik_wp_cart') || '[]')
 };
@@ -134,7 +135,8 @@ function renderAuthBody() {
         <div id="googleBtnWrap" style="margin-top:16px;text-align:center;"></div>
       `
       : `
-        <div style="font-size:0.88rem;color:#444;margin-bottom:12px;">Enter 6-digit OTP sent to <strong>+91 ${state.otpPhone}</strong></div>
+        <div style="font-size:0.88rem;color:#444;margin-bottom:10px;">Enter 6-digit OTP sent to <strong>+91 ${state.otpPhone}</strong></div>
+        ${state.demoOtp ? `<div style="background:#fff3cd;border:1px solid #ffe69c;color:#664d03;padding:8px 10px;border-radius:8px;font-size:0.8rem;margin-bottom:10px;"><strong>Test Mode (No SMS API Key yet):</strong> OTP is <strong class="mono">${state.demoOtp}</strong></div>` : ''}
         <form id="otpVerifyForm">
           <input id="otpCodeInput" type="text" maxlength="6" class="phone-field" style="width:100%;margin-bottom:12px;text-align:center;letter-spacing:6px;font-weight:700;" placeholder="••••••" required />
           <button type="submit" class="otp-submit-btn ready">Verify &amp; Login</button>
@@ -168,9 +170,10 @@ function renderAuthBody() {
       if (state.otpPhone.length !== 10) return showToast('Enter a valid 10-digit mobile number.');
       try {
         const res = await wpApi('/auth/otp-send', { phone: state.otpPhone });
+        state.demoOtp = res.demo_otp || '';
         state.otpStep = 'verify';
         renderAuthBody();
-        if (res.demo_otp) showToast(`Test OTP: ${res.demo_otp} (Add Fast2SMS/MSG91 key in WP Admin for live SMS)`);
+        if (res.demo_otp) showToast(`Test OTP: ${res.demo_otp}`);
         else showToast(`OTP sent to +91 ${state.otpPhone}`);
       } catch (err) {
         showToast(err.message);
